@@ -330,6 +330,12 @@ h2>.ux-n{margin-right:8px;vertical-align:2px}
 .sm-net.neg{background:color-mix(in srgb,var(--warn) 14%,var(--panel))}
 .sm-net .k{font-weight:700}.sm-net .v{font-family:var(--mono);font-weight:600;text-align:right;margin-left:auto}
 .lsub{font-weight:400;font-size:12px;color:var(--ink3);margin-top:2px;max-width:46ch}
+.sm-rec{margin:0 16px 4px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);font-size:13.5px}
+.sm-rec>.k{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2);font-weight:700;margin-bottom:4px}
+.sm-rec .rr{display:grid;grid-template-columns:minmax(0,1fr) auto 58px;gap:6px;align-items:center;padding:3px 0}
+.sm-rec .rr span{color:var(--ink2);white-space:nowrap}.sm-rec .rr b{font-family:var(--mono);font-weight:600;text-align:right;white-space:nowrap;font-size:12.5px}
+.sm-rec .rr .btn{justify-content:center;padding:3px 6px}.sm-rec .m{font-size:12px;color:var(--ink3);margin-top:4px}
+#s-rcpos{font-size:13px}
 @media print{.ux-nav,.xmenu,.ux-fold{display:none!important}}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -2239,6 +2245,11 @@ function summaryHTML(t){
     <div class="sm-sub"><div class="k">Total calculé HT</div><div class="v" id="s-total">${eur(t.tp)}</div>
       <div class="m"><span id="s-perm">${t.v.M?eur(t.tp/t.v.M):'–'}</span> par mètre foré · coût du chantier <span id="s-cost">${eur(t.tc)}</span></div></div>
     <div class="sm-t"><span class="ux-n">2</span><b>Prix retenu</b><small>celui du devis</small></div>
+    <div class="sm-rec"><div class="k">Prix de vente conseillé HT</div>
+      <div class="rr"><span title="Prix en dessous duquel le chantier perd de l’argent">Seuil (0 %)</span><b id="s-rc0"></b><i></i></div>
+      <div class="rr"><span>Résultat 5 %</span><b id="s-rc5"></b><button type="button" class="btn sm" data-rec="5" title="Mettre ce prix comme prix retenu">Retenir</button></div>
+      <div class="rr"><span>Résultat 8 %</span><b id="s-rc8"></b><button type="button" class="btn sm" data-rec="8" title="Mettre ce prix comme prix retenu">Retenir</button></div>
+      <div class="m" id="s-rcnote"></div></div>
     <div class="kv">
       <label class="k" for="q-obj">Objectif de prix au mètre</label><div class="unit-in"><input id="q-obj" inputmode="decimal" value="${quote.obj??''}"><span>€/m</span></div>
       <span class="k">Prix à l’objectif</span><span class="v" id="s-obj"></span>
@@ -2246,7 +2257,7 @@ function summaryHTML(t){
       <label class="k" for="q-prix" title="Laisser vide : le prix retenu suit l’objectif au mètre (ou, sans objectif, le prix calculé)">Imposer un autre prix HT</label><input id="q-prix" inputmode="decimal" placeholder="= calculé" value="${quote.prixRetenu??''}">
     </div>
     <div class="total"><div class="k">Prix retenu HT</div><div class="v" id="s-pr"></div>
-      <div class="m"><span id="s-prm"></span></div><div class="m"><span class="status" id="s-prixnote"></span></div></div>
+      <div class="m"><span id="s-prm"></span></div><div class="m"><span class="status" id="s-prixnote"></span></div><div class="m"><b id="s-rcpos"></b></div></div>
     <div class="kv"><span class="k">Écart avec le prix calculé</span><span class="v" id="s-ecart"></span></div>
     <div class="sm-t"><span class="ux-n">3</span><b>Ce qu’il reste</b><small>prix retenu − coûts − frais</small></div>
     <div class="kv">
@@ -2278,6 +2289,7 @@ function kProd(t){t=t||totals();const stV=stVente(t),pe=prixEff(t);return t.tp-s
 function unitVente(l,k){return isST(l)?(+l.price||0)*(1+stMarge()/100):(+l.price||0)*(+quote.coef[l.sec]||0)*k}
 function objPrix(t){t=t||totals();const b=Math.round((+quote.obj||0)*t.v.M);return b>0?r2(b+stVente(t)):0}
 function prixEff(t){const pObj=objPrix(t);return quote.prixRetenu!=null?+quote.prixRetenu:(pObj||t.tp)}
+let uxRec={};
 function updateSummary(t){
   t=t||totals();
   for(const s of SECS){
@@ -2302,6 +2314,13 @@ function updateSummary(t){
   so.textContent=po?eur(po):'–';
   const sp=$('#s-objpct');sp.textContent=po?(t.tp<po?`Calcul ${nf(100*(po-t.tp)/po)} % sous l'objectif`:`Calcul ${nf(100*(t.tp-po)/po)} % au-dessus`):'';sp.className=po&&t.tp<po?'bad':'good';
   const com=pr*(+quote.com||0)/100, ff=ffDay()*t.v.JF, net=mg-com-ff;
+  /* prix de vente conseillé : prix qui paie le coût du chantier, sa part de frais fixes et la commission, et laisse 0, 5 ou 8 % de résultat net (arrondi à la centaine supérieure) */
+  {const base=t.tc+ff,c=(+quote.com||0)/100,rc=p=>{const d=1-c-p;return base>0&&d>0?Math.ceil(r2(base/d)/100)*100:0},pm=x=>t.v.M?' · '+nf(Math.round(x/t.v.M))+' €/m':'';
+   const R={0:rc(0),5:rc(.05),8:rc(.08)};uxRec=R;
+   for(const k of [0,5,8]){const e=$('#s-rc'+k);if(e)e.textContent=R[k]?eur0(R[k])+pm(R[k]):'–'}
+   document.querySelectorAll('#v-devis [data-rec]').forEach(b=>b.disabled=!R[b.dataset.rec]);
+   const n=$('#s-rcnote');if(n)n.textContent=base>0?`Coût du chantier ${eur0(t.tc)} + frais fixes ${eur0(ff)}${c?' + commission '+nf(c*100)+' %':''}, plus 0, 5 ou 8 % de résultat net. Arrondi à la centaine.`:'';
+   const ps=$('#s-rcpos');if(ps){let tx='',cl='';if(R[0]&&pr>0){if(pr<R[0]){tx='Sous le seuil : ce prix ne couvre pas le coût et les frais fixes';cl='bad'}else if(pr<R[5]){tx='Au-dessus du seuil, mais sous le prix conseillé';cl='bad'}else if(pr<=R[8]){tx='Dans la fourchette conseillée';cl='good'}else{tx='Au-dessus du prix conseillé';cl='good'}}ps.textContent=tx;ps.className=cl}}
   const ffn=$('#s-ffnote');if(ffn)ffn.textContent=`1 ensemble de forage mobilisé : ${nf(ffDay())} € × ${t.v.JF} j (${t.v.J} de forage${t.v.JL?' + '+t.v.JL+' de logistique':''}) = ${eur(ff)}${t.v.M?' · '+nf(ff/t.v.M)+' €/m':''}${quote.ffj!=null&&quote.ffj!==''?' (saisi à la main, videz pour revenir à l’onglet Entreprise)':' (onglet Entreprise)'}`;
   $('#s-ded').textContent='− '+eur(com+ff);
   const ne=$('#s-net');ne.textContent=`${eur(net)} · ${pr?nf(100*net/pr):0} %`;ne.className='v strong '+(net>=0?'good':'bad');{const bx=ne.closest('.sm-net');if(bx)bx.classList.toggle('neg',net<0)}
@@ -4011,6 +4030,7 @@ const UX_EXP=[['Pour le client'],['b-pdf1','Chiffrage complet, avec les prix'],[
   ['Pour le chantier et les achats'],['b-pdfm','Matières et locations, sans main-d’œuvre ni hébergement'],['b-pdfmf','Matériel seul, à commander'],
   ['Usage interne'],['b-pdfa','Prix d’achat, marges et résultat'],['b-csv','Tableau à ouvrir dans Excel']];
 let uxFold=store.get('ux-fold')||{};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#v-devis [data-rec]');if(!b)return;const p=uxRec[b.dataset.rec];if(!p)return;quote.prixRetenu=p;markDirty();renderDevisKeepScroll();toast('Prix retenu : '+eur0(p))});
 function uxKey(c){return c.id||c.dataset.sec||''}
 function uxCards(){const col=$('#v-devis .layout>div');return col?[...col.querySelectorAll('.card')].filter(c=>!c.parentElement.closest('.card')&&c.querySelector(':scope>.card-h h2,:scope>.sec-h h2')):[]}
 function uxTop(){const t=$('.top');const h=t?Math.round(t.getBoundingClientRect().height):70;document.documentElement.style.setProperty('--ux-top',h+'px');return h}
