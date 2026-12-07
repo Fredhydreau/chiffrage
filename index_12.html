@@ -292,6 +292,45 @@ table.list tr.row:hover td{background:var(--panel2)}
 .login-logo{height:70px;width:auto;align-self:flex-start;background:#fff;border-radius:8px;padding:4px 6px}
 .login-card h2{font-size:22px}.login-card .btn{justify-content:center;padding:10px}
 #login-err{margin:0;min-height:1em;font-size:13px}
+
+/* ---- Clarté de l'écran de chiffrage : menu Exporter, sommaire, sections repliables (affichage seulement) ---- */
+.xmenu{position:relative}.xmenu>summary{list-style:none}.xmenu>summary::-webkit-details-marker{display:none}
+.xmenu[open]>summary{border-color:var(--accent)}
+.xmenu-p{position:absolute;right:0;top:calc(100% + 6px);z-index:30;width:min(330px,88vw);background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:6px;display:grid;gap:2px}
+.xmenu-t{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);padding:8px 10px 2px}
+.xitem{display:grid;gap:1px;text-align:left;border:0;background:none;padding:8px 10px;border-radius:6px;cursor:pointer;color:var(--ink);font:inherit}
+.xitem:hover,.xitem:focus-visible{background:var(--panel2)}.xitem b{font-size:14px;font-weight:600}.xitem small{font-size:12px;color:var(--ink3)}
+.ux-nav{position:sticky;top:var(--ux-top,70px);z-index:15;display:flex;gap:4px;align-items:center;background:var(--ground);padding:8px 0;margin-bottom:6px;flex-wrap:wrap}
+.ux-nav::-webkit-scrollbar{display:none}
+.ux-step{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 11px 4px 4px;font:inherit;font-size:13px;font-weight:600;color:var(--ink2);cursor:pointer}
+.ux-step:hover{border-color:var(--ink3)}.ux-step.on{border-color:var(--accent);color:var(--ink);background:var(--accent-soft)}
+.ux-step.off{opacity:.6}
+.ux-n{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:999px;background:var(--panel2);color:var(--ink2);font-size:12px;font-weight:700;font-family:var(--body)}
+.ux-step.on .ux-n,h2>.ux-n{background:var(--accent);color:var(--accent-ink)}
+h2>.ux-n{margin-right:8px;vertical-align:2px}
+.ux-all{margin-left:auto;white-space:nowrap;border:0;background:none;font:inherit;font-size:13px;color:var(--ink2);cursor:pointer;padding:4px 8px;border-radius:6px}.ux-all:hover{background:var(--panel2)}
+.ux-fold{border:0;background:none;cursor:pointer;color:var(--ink3);width:30px;height:30px;border-radius:6px;font-size:15px;flex:none;display:inline-grid;place-items:center}
+.ux-fold:hover{background:var(--panel2);color:var(--ink)}
+.card-h>.ux-fold{margin-left:auto}.card-h>[style*="margin-left:auto"]~.ux-fold{margin-left:0}
+.ux-folded>*:not(.card-h):not(.sec-h){display:none!important}.ux-folded>.card-h,.ux-folded>.sec-h{border-bottom:0}
+.ux-folded .ux-fold{transform:rotate(-90deg)}
+.card.pl-full .ux-fold{display:none}
+@media (max-width:760px){.ux-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.xmenu-p{right:auto;left:0}}
+/* ---- Panneau Prix de vente en 3 étapes + ligne en pourcentage ---- */
+.sm-t{display:flex;align-items:center;gap:8px;padding:12px 16px 8px;border-top:1px solid var(--line);font-size:15px}
+.sm-h+.sm-t{border-top:0;padding-top:6px}
+.sm-t small{color:var(--ink3);font-size:12px;margin-left:auto;text-align:right}
+.sm-t .ux-n{background:var(--accent);color:var(--accent-ink)}
+.sm-st{padding-top:8px;padding-bottom:8px;font-size:13px}
+.sm-sub{padding:10px 16px 12px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline}
+.sm-sub .k{font-weight:600}.sm-sub .v{font-family:var(--mono);font-size:17px;text-align:right}.sm-sub .m{grid-column:1/-1;font-size:12px;color:var(--ink3)}
+.summary .total{border-top:1px solid var(--line)}
+.sm-hr{grid-column:1/-1;border-top:1px dashed var(--line);margin:4px 0}
+.sm-net{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;padding:12px 16px;background:var(--loc-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15px}
+.sm-net.neg{background:color-mix(in srgb,var(--warn) 14%,var(--panel))}
+.sm-net .k{font-weight:700}.sm-net .v{font-family:var(--mono);font-weight:600;text-align:right;margin-left:auto}
+.lsub{font-weight:400;font-size:12px;color:var(--ink3);margin-top:2px;max-width:46ch}
+@media print{.ux-nav,.xmenu,.ux-fold{display:none!important}}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -2147,6 +2186,9 @@ document.addEventListener('dblclick',e=>{if(plTool!=='emp'||!(e.target.closest&&
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&plCote){plCote=null;plCoteHover=null;hintUpdate();planDraw()}});
 document.addEventListener('pointermove',onPlanMove);document.addEventListener('pointerup',onPlanUp);document.addEventListener('pointercancel',onPlanUp);
 
+/* ligne en pourcentage des achats (règle ACH, ex. « Achats divers ») : affichée « 3 % » au lieu de « 0,03 € » — affichage seulement */
+function isPct(l){return !!l&&l.src!=='extra'&&String(l.rule||'').replace(/\s/g,'')==='ACH'}
+function pctTxt(p){return nf(r2((+p||0)*100))+' %'}
 function lineRow(l,v){
   const q=qtyOf(l,v), a=autoQty(l,v), over=Object.prototype.hasOwnProperty.call(quote.q,l.id);
   const hasAuto=a!=null&&isFinite(a);
@@ -2158,10 +2200,10 @@ function lineRow(l,v){
     <td class="tot r">${eur(q*(+l.price||0))}</td><td><button class="reset" data-delx="${l.id}" title="Supprimer la ligne" aria-label="Supprimer la ligne">✕</button></td></tr>`;
   }
   const pch=l.src==='cat'&&quote.snap[l.id]&&Math.abs(quote.snap[l.id].price-l.catPrice)>0.0001;
-  return `<tr class="line ${q?'':'zero'}" data-id="${l.id}"><td class="name">${esc(l.name)}${l.src==='old'?' <span class="pchg">(retiré des tarifs)</span>':''}</td>
+  return `<tr class="line ${q?'':'zero'}" data-id="${l.id}"><td class="name">${esc(l.name)}${l.src==='old'?' <span class="pchg">(retiré des tarifs)</span>':''}${isPct(l)?`<div class="lsub">Imprévus : ${pctTxt(l.price)} des achats du chantier (matières + locations). La quantité est ce montant d’achats, en €. Taux à régler dans l’onglet Tarifs.</div>`:''}</td>
   <td class="unit">${esc(l.unit)}</td>
   <td class="qty"><div class="qwrap">${hasAuto&&!over&&a?'<span class="chip auto" title="'+(l.rule?'Calculé : '+esc(l.rule):'Quantité par défaut (Tarifs)')+'">'+(l.rule?'auto':'défaut')+'</span>':''}${over?'<span class="chip man" title="Quantité saisie à la main : elle ne suit plus le calcul">manuel</span>':''}${hasAuto&&over?`<button class="reset" data-reset="${l.id}" title="Revenir au calcul auto (${nf(a)})">↺ ${nf(a)}</button>`:''}<input class="qin ${hasAuto&&!over&&a?'is-auto':''} ${over?'is-over':''}" data-q="${l.id}" inputmode="decimal" value="${over?esc(quote.q[l.id]):(hasAuto&&a?nf(a).replace(/\s/g,''):'')}" placeholder="0" aria-label="Quantité ${esc(l.name)}"></div></td>
-  <td class="pu r num">${eur(l.price)}${pch?`<span class="pchg" title="Tarif actuel : ${eur(l.catPrice)}">●</span>`:''}</td>
+  <td class="pu r num">${isPct(l)?pctTxt(l.price):eur(l.price)}${pch?`<span class="pchg" title="Tarif actuel : ${eur(l.catPrice)}">●</span>`:''}</td>
   <td class="tot r">${eur(q*(+l.price||0))}</td><td></td></tr>`;
 }
 
@@ -2187,29 +2229,39 @@ function summaryHTML(t){
   const rows=SECS.map(s=>`<div class="srow"><div class="lbl"><i style="background:var(--${s.id})"></i>${s.label}</div>
     <div class="pv" data-pv="${s.id}">${eur(t.pv[s.id])}</div>
     <div class="cost">coût <span class="num" data-cost2="${s.id}">${eur(t.cost[s.id])}</span></div>
-    <label class="coef" for="coef-${s.id}">× <input id="coef-${s.id}" data-coef="${s.id}" inputmode="decimal" value="${esc(quote.coef[s.id])}"></label></div>`).join('');
+    <label class="coef" for="coef-${s.id}" title="Coefficient de vente de cette section : prix = coût × coefficient">× <input id="coef-${s.id}" data-coef="${s.id}" inputmode="decimal" value="${esc(quote.coef[s.id])}"></label></div>`).join('');
   return `<div class="card summary">
     <div class="sm-h"><h2>Prix de vente</h2></div>
+    <div class="sm-t"><span class="ux-n">1</span><b>Prix calculé</b><small>coût × coefficient</small></div>
     <div class="bar" aria-hidden="true">${sp}</div>
     ${rows}
-    <div class="total"><div class="k">Total calculé HT</div><div class="v" id="s-total">${eur(t.tp)}</div>
-      <div class="m"><span id="s-perm">${t.v.M?eur(t.tp/t.v.M):'–'}</span> par mètre foré · coût <span id="s-cost">${eur(t.tc)}</span></div></div>
+    <div class="kv sm-st"><label class="k" for="q-stm" title="La sous-traitance (TRT…) est revendue à son coût + cette marge, hors coefficients">Sous-traitance : coût +</label><div class="unit-in"><input id="q-stm" inputmode="decimal" value="${quote.stm??''}" placeholder="15"><span>%</span></div></div>
+    <div class="sm-sub"><div class="k">Total calculé HT</div><div class="v" id="s-total">${eur(t.tp)}</div>
+      <div class="m"><span id="s-perm">${t.v.M?eur(t.tp/t.v.M):'–'}</span> par mètre foré · coût du chantier <span id="s-cost">${eur(t.tc)}</span></div></div>
+    <div class="sm-t"><span class="ux-n">2</span><b>Prix retenu</b><small>celui du devis</small></div>
     <div class="kv">
-      <label class="k" for="q-obj">Objectif de prix</label><div class="unit-in"><input id="q-obj" inputmode="decimal" value="${quote.obj??''}"><span>€/m</span></div>
-      <span class="k">Prix à l'objectif</span><span class="v" id="s-obj"></span>
+      <label class="k" for="q-obj">Objectif de prix au mètre</label><div class="unit-in"><input id="q-obj" inputmode="decimal" value="${quote.obj??''}"><span>€/m</span></div>
+      <span class="k">Prix à l’objectif</span><span class="v" id="s-obj"></span>
       <div class="objline"><span id="s-objpct"></span></div>
-      <label class="k strong" for="q-prix">Prix retenu HT</label><input id="q-prix" inputmode="decimal" placeholder="= calculé" value="${quote.prixRetenu??''}">
-      <div class="objline"><span class="status" id="s-prixnote"></span></div>
-      <span class="k">Écart vs calcul</span><span class="v" id="s-ecart"></span>
-      <span class="k">Marge brute</span><span class="v strong" id="s-marge"></span>
-      <span class="k">Coefficient sur coûts</span><span class="v" id="s-coef"></span>
+      <label class="k" for="q-prix" title="Laisser vide : le prix retenu suit l’objectif au mètre (ou, sans objectif, le prix calculé)">Imposer un autre prix HT</label><input id="q-prix" inputmode="decimal" placeholder="= calculé" value="${quote.prixRetenu??''}">
+    </div>
+    <div class="total"><div class="k">Prix retenu HT</div><div class="v" id="s-pr"></div>
+      <div class="m"><span id="s-prm"></span></div><div class="m"><span class="status" id="s-prixnote"></span></div></div>
+    <div class="kv"><span class="k">Écart avec le prix calculé</span><span class="v" id="s-ecart"></span></div>
+    <div class="sm-t"><span class="ux-n">3</span><b>Ce qu’il reste</b><small>prix retenu − coûts − frais</small></div>
+    <div class="kv">
+      <span class="k">Coût du chantier</span><span class="v" id="s-cost3"></span>
+      <span class="k strong">= Marge brute</span><span class="v strong" id="s-marge"></span>
+      <span class="k" title="Prix retenu ÷ coût du chantier">Coefficient global (prix ÷ coût)</span><span class="v" id="s-coef"></span>
       <div class="objline"><span class="status" id="s-coefnote"></span></div>
-      <label class="k" for="q-stm">Marge sous-traitance</label><div class="unit-in"><input id="q-stm" inputmode="decimal" value="${quote.stm??''}" placeholder="15"><span>%</span></div>
+      <div class="sm-hr"></div>
       <label class="k" for="q-com">Commission apporteur</label><div class="unit-in"><input id="q-com" inputmode="decimal" value="${quote.com||''}" placeholder="0"><span>%</span></div>
-      <label class="k" for="q-ffj">Frais fixes (1 ensemble)</label><div class="unit-in"><input id="q-ffj" inputmode="decimal" value="${quote.ffj??''}" placeholder="${ffCalc().day}"><span>€/j</span></div>
+      <label class="k" for="q-ffj">Frais fixes par jour (1 ensemble)</label><div class="unit-in"><input id="q-ffj" inputmode="decimal" value="${quote.ffj??''}" placeholder="${ffCalc().day}"><span>€/j</span></div>
       <div class="objline"><span class="status" id="s-ffnote"></span></div>
       <span class="k">Commission + frais fixes</span><span class="v" id="s-ded"></span>
-      <span class="k strong">Résultat net estimé</span><span class="v strong" id="s-net"></span>
+    </div>
+    <div class="sm-net"><span class="k">= Résultat net estimé</span><span class="v strong" id="s-net"></span></div>
+    <div class="kv sm-ttc">
       <label class="k" for="q-tva">TVA</label><select id="q-tva">${[20,10,5.5].map(r=>`<option value="${r}" ${+quote.tva===r?'selected':''}>${nf(r)} %</option>`).join('')}</select>
       <span class="k strong">Total TTC</span><span class="v strong" id="s-ttc"></span>
     </div>
@@ -2245,13 +2297,14 @@ function updateSummary(t){
    const ce=$('#s-coef');if(ce){ce.textContent=cf?'× '+f2(cf):'–';ce.className='v '+(cf&&c1?(cf<c1?'bad':'good'):'')}
    const cn=$('#s-coefnote');if(cn){const b=[];if(cr)b.push('réel '+f2(cr));if(c1)b.push('à viser '+f2(c1)+(c2?' à '+f2(c2):''));if(cm)b.push('commission moyenne '+nf(cm)+' %');cn.textContent=b.length?'Dernier bilan : '+b.join(' · '):''}}
   $('#s-ttc').textContent=eur(pr*(1+(+quote.tva||0)/100));
+  {const a=$('#s-pr');if(a)a.textContent=eur(pr);const b=$('#s-prm');if(b)b.textContent=t.v.M?eur(pr/t.v.M)+' par mètre foré':'';const c=$('#s-cost3');if(c)c.textContent='− '+eur(t.tc)}
   const po=pObj, so=$('#s-obj');
   so.textContent=po?eur(po):'–';
   const sp=$('#s-objpct');sp.textContent=po?(t.tp<po?`Calcul ${nf(100*(po-t.tp)/po)} % sous l'objectif`:`Calcul ${nf(100*(t.tp-po)/po)} % au-dessus`):'';sp.className=po&&t.tp<po?'bad':'good';
   const com=pr*(+quote.com||0)/100, ff=ffDay()*t.v.JF, net=mg-com-ff;
   const ffn=$('#s-ffnote');if(ffn)ffn.textContent=`1 ensemble de forage mobilisé : ${nf(ffDay())} € × ${t.v.JF} j (${t.v.J} de forage${t.v.JL?' + '+t.v.JL+' de logistique':''}) = ${eur(ff)}${t.v.M?' · '+nf(ff/t.v.M)+' €/m':''}${quote.ffj!=null&&quote.ffj!==''?' (saisi à la main, videz pour revenir à l’onglet Entreprise)':' (onglet Entreprise)'}`;
   $('#s-ded').textContent='− '+eur(com+ff);
-  const ne=$('#s-net');ne.textContent=`${eur(net)} · ${pr?nf(100*net/pr):0} %`;ne.className='v strong '+(net>=0?'good':'bad');
+  const ne=$('#s-net');ne.textContent=`${eur(net)} · ${pr?nf(100*net/pr):0} %`;ne.className='v strong '+(net>=0?'good':'bad');{const bx=ne.closest('.sm-net');if(bx)bx.classList.toggle('neg',net<0)}
   const d=vars();$('#d-M').textContent=nf(d.M)+' m';$('#d-J').textContent=d.J+' j';$('#d-ML').textContent=nf(d.M+d.L)+' m';$('#d-T').textContent=nf(d.T)+' m';$('#d-LF').textContent=`${nf(d.LF)} m Ø${d.D1}${d.D1auto?' (auto)':''}`;$('#d-LC').textContent=`${nf(d.LC)} m Ø${d.D2}${d.D2auto?' (auto)':''}`+(d.NC>1?` + ${nf(d.LCB)} m Ø${d.D2B}${d.D2Bauto?' (auto)':''}`:'');
   const na=$('#d-NA');if(na)na.value=d.NA;planLocks();const pin=$('#pl-info');if(pin)pin.innerHTML=planInfo();
   const c=$('#coupe');if(c)c.innerHTML=coupeSVG();
@@ -3099,7 +3152,7 @@ async function buildPdf(mode){const withPrices=mode==='devis',hydroOnly=mode==='
     /* liste de matériel seule : ni locations, ni carburant */
     const isFuel=l=>/fioul|fuel|gnr|gas-?oil|gazole|carburant/i.test((l.grp||'')+' '+(l.name||''));
     for(const [kd,ttl] of (fourn?[['mat','Matériel']]:[['mat','Matières et fournitures'],['loc','Locations et engins']])){const ls=all.filter(l=>(l.src==='extra'?(l.kind||'mat'):kindOf(l))===kd&&!(fourn&&isFuel(l)));if(!ls.length)continue;
-      h2(ttl);const rows=[];let g=null;for(const l of ls){const gg=l.src==='extra'?'Autres':l.grp;if(gg!==g){g=gg;rows.push({c:[g,'',''],b:true,fill:SOFT2,span:true})}rows.push([l.name||'—',l.unit,nf(qtyOf(l,v))])}
+      h2(ttl);const rows=[];let g=null;for(const l of ls){const gg=l.src==='extra'?'Autres':l.grp;if(gg!==g){g=gg;rows.push({c:[g,'',''],b:true,fill:SOFT2,span:true})}rows.push(isPct(l)?[l.name||'—','forfait','1']:[l.name||'—',l.unit,nf(qtyOf(l,v))])}
       table(mc,rows)}}
   if(achat){const ac=[{t:'Désignation',w:135.28},{t:'Quantité',w:55,a:'right'},{t:'PU achat',w:55,a:'right'},{t:'Total achat',w:62,a:'right'},{t:'PU vente',w:58,a:'right'},{t:'Total vente',w:65,a:'right'},{t:'Marge',w:55,a:'right'},{t:'%',w:30,a:'right'}];
     const kk=kProd(t),pct=(m,vt)=>vt>0?Math.round(100*m/vt)+' %':'';
@@ -3108,7 +3161,7 @@ async function buildPdf(mode){const withPrices=mode==='devis',hydroOnly=mode==='
       h2(s.label);const rows=[];let g=null,sa=0,sv=0;
       for(const l of ls){const gg=l.src==='extra'?'Lignes libres':l.grp;if(gg!==g){g=gg;rows.push({c:[g,'','','','','','',''],b:true,fill:SOFT2,span:true})}
         const q=qtyOf(l,v),pa=+l.price||0,ta=r2(q*pa),pv=r2(unitVente(l,kk)),tv=r2(q*unitVente(l,kk)),m=r2(tv-ta);sa+=ta;sv+=tv;
-        rows.push([(l.name||'—')+(isST(l)?' (sous-traitance)':''),`${nf(q)} ${l.unit||''}`,eur(pa),eur(ta),eur(pv),eur(tv),eur(m),pct(m,tv)])}
+        rows.push(isPct(l)?[(l.name||'—')+' ('+pctTxt(pa)+' de '+eur0(q)+' d’achats)','1 forfait',eur(ta),eur(ta),eur(tv),eur(tv),eur(m),pct(m,tv)]:[(l.name||'—')+(isST(l)?' (sous-traitance)':''),`${nf(q)} ${l.unit||''}`,eur(pa),eur(ta),eur(pv),eur(tv),eur(m),pct(m,tv)])}
       rows.push({c:[`Total ${s.label}`,'','',eur(sa),'',eur(sv),eur(sv-sa),pct(sv-sa,sv)],b:true,fill:SOFT});
       table(ac,rows)}
     const stv=stVente(t),com=pe*(+quote.com||0)/100,ff=ffDay()*v.JF,mg=pe-t.tc,net=mg-com-ff;
@@ -3127,7 +3180,7 @@ async function buildPdf(mode){const withPrices=mode==='devis',hydroOnly=mode==='
     h2(s.label);const rows=[];let g=null,st=0;
     for(const l of ls){const gg=l.src==='extra'?'Autres':l.grp;if(gg!==g){g=gg;rows.push({c:[g,'','','',''].slice(0,cols.length),b:true,fill:SOFT2,span:true})}
       const q=qtyOf(l,v);const pu=r2(unitVente(l,kProd()));const lt=r2(q*pu);st+=lt;
-      rows.push(withPrices?[l.name||'—',l.unit,nf(q),eur(pu),eur(lt)]:[l.name||'—',l.unit,nf(q)])}
+      rows.push(isPct(l)?(withPrices?[l.name||'—','forfait','1',eur(lt),eur(lt)]:[l.name||'—','forfait','1']):withPrices?[l.name||'—',l.unit,nf(q),eur(pu),eur(lt)]:[l.name||'—',l.unit,nf(q)])}
     if(withPrices)rows.push({c:[`Sous-total ${s.label}`,'','','',eur(st)],b:true});
     totHT+=st;table(cols,rows)}
   if(withPrices){ensure(90);y-=6;const bx=W-M-230;const tva=+quote.tva||0;
@@ -3357,7 +3410,7 @@ function renderTarifs(){
   ${SECS.map(s=>{const ls=items.map((it,i)=>({it,i})).filter(o=>o.it.sec===s.id);let g=null,rows='';const ngrp=new Set(ls.map(o=>o.it.grp)).size;
     for(const {it,i} of ls){if(it.grp!==g){g=it.grp;rows+=`<tr class="grp tgrp"><td colspan="6"><input class="gname" data-g="${esc(g)}" data-sec="${s.id}" value="${esc(g)}" aria-label="Nom de la catégorie" title="Renommer la catégorie"></td><td class="r" colspan="2"><button class="btn sm ghost" data-tadd="${s.id}" data-grp="${esc(g)}">+ Article</button></td></tr>`}
       const r=evalRule(it.rule,v);const bad=it.rule&&!isFinite(r);
-      rows+=`<tr data-i="${i}"><td><input data-t="name" value="${esc(it.name)}" aria-label="Désignation"></td><td style="width:80px"><input data-t="unit" value="${esc(it.unit)}" aria-label="Unité"></td><td style="width:130px"><select class="kd" data-t="kind" aria-label="Type">${KINDS.map(([k,lb])=>`<option value="${k}" ${kindOf(it)===k?'selected':''}>${lb}</option>`).join('')}</select></td><td style="width:110px"><input class="pr" data-t="price" inputmode="decimal" value="${esc(String(it.price).replace('.',','))}" aria-label="Prix HT"></td><td style="width:90px"><input class="pr" data-t="qty" inputmode="decimal" value="${it.qty?esc(String(it.qty).replace('.',',')):''}" placeholder="—" aria-label="Quantité par défaut"></td><td style="width:26%"><input class="rl ${bad?'err':''}" data-t="rule" value="${esc(it.rule)}" placeholder="—" aria-label="Règle"></td><td class="ev">${it.rule?(bad?'erreur':nf(r)):''}</td><td style="width:34px"><button class="reset" data-tdel="${i}" title="Supprimer l’article" aria-label="Supprimer l’article">✕</button></td></tr>`}
+      rows+=`<tr data-i="${i}"><td><input data-t="name" value="${esc(it.name)}" aria-label="Désignation"></td><td style="width:80px"><input data-t="unit" value="${esc(it.unit)}" aria-label="Unité"></td><td style="width:130px"><select class="kd" data-t="kind" aria-label="Type">${KINDS.map(([k,lb])=>`<option value="${k}" ${kindOf(it)===k?'selected':''}>${lb}</option>`).join('')}</select></td><td style="width:110px"><input class="pr" data-t="price" inputmode="decimal" value="${esc(String(it.price).replace('.',','))}" aria-label="Prix HT"></td><td style="width:90px"><input class="pr" data-t="qty" inputmode="decimal" value="${it.qty?esc(String(it.qty).replace('.',',')):''}" placeholder="—" aria-label="Quantité par défaut"></td><td style="width:26%"><input class="rl ${bad?'err':''}" data-t="rule" value="${esc(it.rule)}" placeholder="—" aria-label="Règle"></td><td class="ev">${it.rule?(bad?'erreur':nf(r)):''}${isPct({rule:it.rule})?'<br><small title="Prix 0,03 = 3 % des achats">× '+pctTxt(it.price)+'</small>':''}</td><td style="width:34px"><button class="reset" data-tdel="${i}" title="Supprimer l’article" aria-label="Supprimer l’article">✕</button></td></tr>`}
     return `<div class="card sec"><div class="sec-h"><span class="sw" style="background:var(--${s.id})"></span><div><h2>${s.label}</h2><div class="sub">${ngrp} catégories · ${ls.length} articles</div></div></div>
     <div class="tbl-wrap"><table class="tar"><thead><tr><th>Désignation</th><th>Unité</th><th>Type</th><th class="r">Prix HT</th><th class="r">Qté défaut</th><th>Règle de quantité</th><th class="r">Test</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
     <div class="sec-f"><button class="btn sm" data-tnewgrp="${s.id}">+ Nouvelle catégorie</button></div></div>`}).join('')}`;
@@ -3952,6 +4005,43 @@ async function openDpgf(){go('dpgf')}
   go(['devis','dmd','liste','deb','tarifs','soc'].includes(v)?v:'devis');
 })();
 /* ---------- Firebase : connexion + Firestore partagé ---------- */
+
+/* ---- Clarté de l'écran de chiffrage (affichage seulement : rien n'est écrit dans les chiffrages ni dans la base) ---- */
+const UX_EXP=[['Pour le client'],['b-pdf1','Chiffrage complet, avec les prix'],['b-pdf0','Mêmes lignes, quantités seules'],['b-pdfg','Présentation du projet, sans prix'],['b-dpgf','Remplir le DPGF Excel du bureau d’études'],
+  ['Pour le chantier et les achats'],['b-pdfm','Matières et locations, sans main-d’œuvre ni hébergement'],['b-pdfmf','Matériel seul, à commander'],
+  ['Usage interne'],['b-pdfa','Prix d’achat, marges et résultat'],['b-csv','Tableau à ouvrir dans Excel']];
+let uxFold=store.get('ux-fold')||{};
+function uxKey(c){return c.id||c.dataset.sec||''}
+function uxCards(){const col=$('#v-devis .layout>div');return col?[...col.querySelectorAll('.card')].filter(c=>!c.parentElement.closest('.card')&&c.querySelector(':scope>.card-h h2,:scope>.sec-h h2')):[]}
+function uxTop(){const t=$('.top');const h=t?Math.round(t.getBoundingClientRect().height):70;document.documentElement.style.setProperty('--ux-top',h+'px');return h}
+function uxDevis(){
+  const el=$('#v-devis'),tb=el.querySelector('.toolbar');if(!tb||tb.querySelector('.xmenu'))return;
+  const m=document.createElement('details');m.className='xmenu';m.innerHTML='<summary class="btn" title="PDF, DPGF, CSV">Exporter ▾</summary><div class="xmenu-p"></div>';const p=m.lastChild;let n=0;
+  for(const [id,sub] of UX_EXP){if(sub==null){const t=document.createElement('div');t.className='xmenu-t';t.textContent=id;p.appendChild(t);continue}
+    const b=tb.querySelector('#'+id);if(!b)continue;const lab=b.textContent.trim().replace(/…$/,'');b.className='xitem';b.removeAttribute('title');b.innerHTML='<b>'+esc(lab)+'</b><small>'+esc(sub)+'</small>';p.appendChild(b);n++}
+  if(n)tb.insertBefore(m,tb.querySelector('#b-save'));
+  const cards=uxCards();if(!cards.length)return;const nav=document.createElement('nav');nav.className='ux-nav';nav.setAttribute('aria-label','Étapes du chiffrage');let h='';
+  cards.forEach((c,i)=>{const h2=c.querySelector(':scope>.card-h h2,:scope>.sec-h h2'),hd=h2.closest('.card-h,.sec-h');const lab=h2.textContent.trim();let k=uxKey(c);if(!k){k='c'+i;c.dataset.uxk=k}else c.dataset.uxk=k;
+    const f=!!uxFold[k]&&!c.classList.contains('pl-full');c.classList.toggle('ux-folded',f);
+    h2.insertAdjacentHTML('afterbegin','<span class="ux-n">'+(i+1)+'</span>');
+    hd.insertAdjacentHTML('beforeend','<button type="button" class="ux-fold" data-uxf="'+esc(k)+'" aria-expanded="'+(!f)+'" title="'+(f?'Déplier':'Replier')+' « '+esc(lab)+' »">▾</button>');
+    h+='<button type="button" class="ux-step'+(f?' off':'')+'" data-uxgo="'+esc(k)+'"><span class="ux-n">'+(i+1)+'</span>'+esc(lab.replace(/ du réseau$/,'').replace(/ d’implantation$/,''))+'</button>'});
+  const any=cards.some(c=>c.classList.contains('ux-folded'));
+  nav.innerHTML=h+'<button type="button" class="ux-all" data-uxall="'+(any?0:1)+'">'+(any?'Tout déplier':'Tout replier')+'</button>';
+  cards[0].parentElement.insertBefore(nav,cards[0]);uxTop();uxSpy()}
+function uxSpy(){const nav=$('#v-devis .ux-nav');if(!nav||view!=='devis')return;const lim=uxTop()+nav.offsetHeight+24;let cur=null;
+  for(const c of uxCards()){if(c.getBoundingClientRect().top<=lim)cur=c.dataset.uxk}
+  nav.querySelectorAll('.ux-step').forEach((b,i)=>b.classList.toggle('on',cur?b.dataset.uxgo===cur:i===0))}
+function uxGo(k){const c=uxCards().find(x=>x.dataset.uxk===k);if(!c)return;const nav=$('#v-devis .ux-nav');
+  window.scrollTo({top:window.scrollY+c.getBoundingClientRect().top-uxTop()-(nav?nav.offsetHeight:0)-8,behavior:'smooth'})}
+{const _rd=renderDevis;renderDevis=function(){_rd.apply(this,arguments);try{uxDevis()}catch(e){console.error(e)}};
+  document.addEventListener('click',e=>{const x=$('#v-devis .xmenu[open]');if(x&&(!x.contains(e.target)||e.target.closest('.xitem')))x.open=false;
+    const b=e.target.closest('[data-uxf],[data-uxgo],[data-uxall]');if(!b)return;
+    if(b.dataset.uxall!=null){const on=b.dataset.uxall==='1';uxFold={};if(on)uxCards().forEach(c=>uxFold[c.dataset.uxk]=1);store.set('ux-fold',uxFold);renderDevisKeepScroll();return}
+    if(b.dataset.uxf){const k=b.dataset.uxf;if(uxFold[k])delete uxFold[k];else uxFold[k]=1;store.set('ux-fold',uxFold);renderDevisKeepScroll();return}
+    const k=b.dataset.uxgo;if(uxFold[k]){delete uxFold[k];store.set('ux-fold',uxFold);renderDevisKeepScroll()}uxGo(k)});
+  let tk=0;const sp=()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;uxSpy()})};window.addEventListener('scroll',sp,{passive:true});window.addEventListener('resize',sp);
+  if($('#v-devis .toolbar'))try{uxDevis()}catch(e){console.error(e)}}
 let fsdb=null,fbUser=null;
 function mapErr(e){return {code:e?.code==='permission-denied'?'invalid_argument':'unavailable',message:e?.message||''}}
 /* Firestore refuse les tableaux de tableaux (ex. tranchées = liste de polylignes) : on les emballe à l'écriture, on les déballe à la lecture */
