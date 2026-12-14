@@ -266,6 +266,7 @@ table.list tr.row:hover td{background:var(--panel2)}
 .pl-exp select{color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:3px 6px;margin-left:4px}
 .pl-nord{display:inline-block;width:70px;margin-left:4px;vertical-align:middle}.pl-nord input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:3px 22px 3px 6px;color:var(--ink);font-family:var(--mono)}
 .dp-sum{display:flex;flex-wrap:wrap;gap:10px 34px;padding:14px 18px;margin-bottom:14px}.dp-k{display:flex;flex-direction:column;gap:2px;min-width:0}.dp-k span{font-size:12px;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em}.dp-k b{font-family:var(--mono);font-size:16px;overflow-wrap:anywhere}
+.imp-x{display:none}#v-imp .dp-t td{vertical-align:top}#v-imp .dp-t input:not([type=checkbox]),#v-imp .dp-t select{background:var(--ground);color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:5px 7px;font-size:14px;max-width:100%}#v-imp .dp-t select[data-ifalt]{font-size:12.5px;margin-left:6px;max-width:170px}#v-imp .dp-t thead+tbody+thead th{padding-top:18px}#v-imp .dp-k small{font-family:inherit}
 .dp-ok{color:var(--auto)}.dp-ko{color:var(--warn)}.banner.dp-info{background:var(--accent-soft)}
 .dp-opt{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}.dp-ck{display:inline-flex;gap:7px;align-items:center;font-size:14px;cursor:pointer}
 .dp-t{width:100%;border-collapse:collapse;font-size:14px}.dp-t th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink3);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -292,51 +293,6 @@ table.list tr.row:hover td{background:var(--panel2)}
 .login-logo{height:70px;width:auto;align-self:flex-start;background:#fff;border-radius:8px;padding:4px 6px}
 .login-card h2{font-size:22px}.login-card .btn{justify-content:center;padding:10px}
 #login-err{margin:0;min-height:1em;font-size:13px}
-
-/* ---- Clarté de l'écran de chiffrage : menu Exporter, sommaire, sections repliables (affichage seulement) ---- */
-.xmenu{position:relative}.xmenu>summary{list-style:none}.xmenu>summary::-webkit-details-marker{display:none}
-.xmenu[open]>summary{border-color:var(--accent)}
-.xmenu-p{position:absolute;right:0;top:calc(100% + 6px);z-index:30;width:min(330px,88vw);background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:6px;display:grid;gap:2px}
-.xmenu-t{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);padding:8px 10px 2px}
-.xitem{display:grid;gap:1px;text-align:left;border:0;background:none;padding:8px 10px;border-radius:6px;cursor:pointer;color:var(--ink);font:inherit}
-.xitem:hover,.xitem:focus-visible{background:var(--panel2)}.xitem b{font-size:14px;font-weight:600}.xitem small{font-size:12px;color:var(--ink3)}
-.ux-nav{position:sticky;top:var(--ux-top,70px);z-index:15;display:flex;gap:4px;align-items:center;background:var(--ground);padding:8px 0;margin-bottom:6px;flex-wrap:wrap}
-.ux-nav::-webkit-scrollbar{display:none}
-.ux-step{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 11px 4px 4px;font:inherit;font-size:13px;font-weight:600;color:var(--ink2);cursor:pointer}
-.ux-step:hover{border-color:var(--ink3)}.ux-step.on{border-color:var(--accent);color:var(--ink);background:var(--accent-soft)}
-.ux-step.off{opacity:.6}
-.ux-n{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:999px;background:var(--panel2);color:var(--ink2);font-size:12px;font-weight:700;font-family:var(--body)}
-.ux-step.on .ux-n,h2>.ux-n{background:var(--accent);color:var(--accent-ink)}
-h2>.ux-n{margin-right:8px;vertical-align:2px}
-.ux-all{margin-left:auto;white-space:nowrap;border:0;background:none;font:inherit;font-size:13px;color:var(--ink2);cursor:pointer;padding:4px 8px;border-radius:6px}.ux-all:hover{background:var(--panel2)}
-.ux-fold{border:0;background:none;cursor:pointer;color:var(--ink3);width:30px;height:30px;border-radius:6px;font-size:15px;flex:none;display:inline-grid;place-items:center}
-.ux-fold:hover{background:var(--panel2);color:var(--ink)}
-.card-h>.ux-fold{margin-left:auto}.card-h>[style*="margin-left:auto"]~.ux-fold{margin-left:0}
-.ux-folded>*:not(.card-h):not(.sec-h){display:none!important}.ux-folded>.card-h,.ux-folded>.sec-h{border-bottom:0}
-.ux-folded .ux-fold{transform:rotate(-90deg)}
-.card.pl-full .ux-fold{display:none}
-@media (max-width:760px){.ux-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.xmenu-p{right:auto;left:0}}
-/* ---- Panneau Prix de vente en 3 étapes + ligne en pourcentage ---- */
-.sm-t{display:flex;align-items:center;gap:8px;padding:12px 16px 8px;border-top:1px solid var(--line);font-size:15px}
-.sm-h+.sm-t{border-top:0;padding-top:6px}
-.sm-t small{color:var(--ink3);font-size:12px;margin-left:auto;text-align:right}
-.sm-t .ux-n{background:var(--accent);color:var(--accent-ink)}
-.sm-st{padding-top:8px;padding-bottom:8px;font-size:13px}
-.sm-sub{padding:10px 16px 12px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline}
-.sm-sub .k{font-weight:600}.sm-sub .v{font-family:var(--mono);font-size:17px;text-align:right;display:flex;gap:8px;align-items:center;justify-content:flex-end}.sm-sub .v .btn{font-family:var(--body)}.sm-sub .m{grid-column:1/-1;font-size:12px;color:var(--ink3)}
-.summary .total{border-top:1px solid var(--line)}
-.sm-hr{grid-column:1/-1;border-top:1px dashed var(--line);margin:4px 0}
-.sm-net{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;padding:12px 16px;background:var(--loc-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15px}
-.sm-net.neg{background:color-mix(in srgb,var(--warn) 14%,var(--panel))}
-.sm-net .k{font-weight:700}.sm-net .v{font-family:var(--mono);font-weight:600;text-align:right;margin-left:auto}
-.lsub{font-weight:400;font-size:12px;color:var(--ink3);margin-top:2px;max-width:46ch}
-.sm-rec{margin:0 16px 4px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);font-size:13.5px}
-.sm-rec>.k{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2);font-weight:700;margin-bottom:4px}
-.sm-rec .rr{display:grid;grid-template-columns:minmax(0,1fr) auto 58px;gap:6px;align-items:center;padding:3px 0}
-.sm-rec .rr span{color:var(--ink2);white-space:nowrap}.sm-rec .rr b{font-family:var(--mono);font-weight:600;text-align:right;white-space:nowrap;font-size:12.5px}
-.sm-rec .rr .btn{justify-content:center;padding:3px 6px}.sm-rec .m{font-size:12px;color:var(--ink3);margin-top:4px}
-#s-rcpos{font-size:13px}
-@media print{.ux-nav,.xmenu,.ux-fold{display:none!important}}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -380,6 +336,7 @@ h2>.ux-n{margin-right:8px;vertical-align:2px}
   <section class="view" id="v-tarifs" hidden></section>
   <section class="view" id="v-dvp" hidden></section>
   <section class="view" id="v-dpgf" hidden></section>
+  <section class="view" id="v-imp" hidden></section>
   <section class="view" id="v-soc" hidden></section>
 </main>
 
@@ -2192,9 +2149,6 @@ document.addEventListener('dblclick',e=>{if(plTool!=='emp'||!(e.target.closest&&
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&plCote){plCote=null;plCoteHover=null;hintUpdate();planDraw()}});
 document.addEventListener('pointermove',onPlanMove);document.addEventListener('pointerup',onPlanUp);document.addEventListener('pointercancel',onPlanUp);
 
-/* ligne en pourcentage des achats (règle ACH, ex. « Achats divers ») : affichée « 3 % » au lieu de « 0,03 € » — affichage seulement */
-function isPct(l){return !!l&&l.src!=='extra'&&String(l.rule||'').replace(/\s/g,'')==='ACH'}
-function pctTxt(p){return nf(r2((+p||0)*100))+' %'}
 function lineRow(l,v){
   const q=qtyOf(l,v), a=autoQty(l,v), over=Object.prototype.hasOwnProperty.call(quote.q,l.id);
   const hasAuto=a!=null&&isFinite(a);
@@ -2206,10 +2160,10 @@ function lineRow(l,v){
     <td class="tot r">${eur(q*(+l.price||0))}</td><td><button class="reset" data-delx="${l.id}" title="Supprimer la ligne" aria-label="Supprimer la ligne">✕</button></td></tr>`;
   }
   const pch=l.src==='cat'&&quote.snap[l.id]&&Math.abs(quote.snap[l.id].price-l.catPrice)>0.0001;
-  return `<tr class="line ${q?'':'zero'}" data-id="${l.id}"><td class="name">${esc(l.name)}${l.src==='old'?' <span class="pchg">(retiré des tarifs)</span>':''}${isPct(l)?`<div class="lsub">Imprévus : ${pctTxt(l.price)} des achats du chantier (matières + locations). La quantité est ce montant d’achats, en €. Taux à régler dans l’onglet Tarifs.</div>`:''}</td>
+  return `<tr class="line ${q?'':'zero'}" data-id="${l.id}"><td class="name">${esc(l.name)}${l.src==='old'?' <span class="pchg">(retiré des tarifs)</span>':''}</td>
   <td class="unit">${esc(l.unit)}</td>
   <td class="qty"><div class="qwrap">${hasAuto&&!over&&a?'<span class="chip auto" title="'+(l.rule?'Calculé : '+esc(l.rule):'Quantité par défaut (Tarifs)')+'">'+(l.rule?'auto':'défaut')+'</span>':''}${over?'<span class="chip man" title="Quantité saisie à la main : elle ne suit plus le calcul">manuel</span>':''}${hasAuto&&over?`<button class="reset" data-reset="${l.id}" title="Revenir au calcul auto (${nf(a)})">↺ ${nf(a)}</button>`:''}<input class="qin ${hasAuto&&!over&&a?'is-auto':''} ${over?'is-over':''}" data-q="${l.id}" inputmode="decimal" value="${over?esc(quote.q[l.id]):(hasAuto&&a?nf(a).replace(/\s/g,''):'')}" placeholder="0" aria-label="Quantité ${esc(l.name)}"></div></td>
-  <td class="pu r num">${isPct(l)?pctTxt(l.price):eur(l.price)}${pch?`<span class="pchg" title="Tarif actuel : ${eur(l.catPrice)}">●</span>`:''}</td>
+  <td class="pu r num">${eur(l.price)}${pch?`<span class="pchg" title="Tarif actuel : ${eur(l.catPrice)}">●</span>`:''}</td>
   <td class="tot r">${eur(q*(+l.price||0))}</td><td></td></tr>`;
 }
 
@@ -2235,45 +2189,29 @@ function summaryHTML(t){
   const rows=SECS.map(s=>`<div class="srow"><div class="lbl"><i style="background:var(--${s.id})"></i>${s.label}</div>
     <div class="pv" data-pv="${s.id}">${eur(t.pv[s.id])}</div>
     <div class="cost">coût <span class="num" data-cost2="${s.id}">${eur(t.cost[s.id])}</span></div>
-    <label class="coef" for="coef-${s.id}" title="Coefficient de vente de cette section : prix = coût × coefficient">× <input id="coef-${s.id}" data-coef="${s.id}" inputmode="decimal" value="${esc(quote.coef[s.id])}"></label></div>`).join('');
+    <label class="coef" for="coef-${s.id}">× <input id="coef-${s.id}" data-coef="${s.id}" inputmode="decimal" value="${esc(quote.coef[s.id])}"></label></div>`).join('');
   return `<div class="card summary">
     <div class="sm-h"><h2>Prix de vente</h2></div>
-    <div class="sm-t"><span class="ux-n">1</span><b>Prix calculé</b><small>coût × coefficient</small></div>
     <div class="bar" aria-hidden="true">${sp}</div>
     ${rows}
-    <div class="kv sm-st"><label class="k" for="q-stm" title="La sous-traitance (TRT…) est revendue à son coût + cette marge, hors coefficients">Sous-traitance : coût +</label><div class="unit-in"><input id="q-stm" inputmode="decimal" value="${quote.stm??''}" placeholder="15"><span>%</span></div></div>
-    <div class="sm-sub"><div class="k">Total calculé HT</div><div class="v"><span id="s-total">${eur(t.tp)}</span> <button type="button" class="btn sm" data-rec="calc" title="Mettre le prix calculé comme prix retenu">Retenir</button></div>
-      <div class="m"><span id="s-perm">${t.v.M?eur(t.tp/t.v.M):'–'}</span> par mètre foré · coût du chantier <span id="s-cost">${eur(t.tc)}</span></div></div>
-    <div class="sm-t"><span class="ux-n">2</span><b>Prix retenu</b><small>celui du devis</small></div>
-    <div class="sm-rec"><div class="k">Prix de vente conseillé HT</div>
-      <div class="rr"><span title="Prix en dessous duquel le chantier perd de l’argent">Seuil (0 %)</span><b id="s-rc0"></b><i></i></div>
-      <div class="rr"><span title="Somme des trois sections : coût × coefficient (étape 1)">Prix calculé</span><b id="s-rcc"></b><button type="button" class="btn sm" data-rec="calc" title="Mettre le prix calculé comme prix retenu">Retenir</button></div>
-      <div class="rr"><span>Résultat 5 %</span><b id="s-rc5"></b><button type="button" class="btn sm" data-rec="5" title="Mettre ce prix comme prix retenu">Retenir</button></div>
-      <div class="rr"><span>Résultat 8 %</span><b id="s-rc8"></b><button type="button" class="btn sm" data-rec="8" title="Mettre ce prix comme prix retenu">Retenir</button></div>
-      <div class="m" id="s-rcnote"></div></div>
+    <div class="total"><div class="k">Total calculé HT</div><div class="v" id="s-total">${eur(t.tp)}</div>
+      <div class="m"><span id="s-perm">${t.v.M?eur(t.tp/t.v.M):'–'}</span> par mètre foré · coût <span id="s-cost">${eur(t.tc)}</span></div></div>
     <div class="kv">
-      <label class="k" for="q-obj">Objectif de prix au mètre</label><div class="unit-in"><input id="q-obj" inputmode="decimal" value="${quote.obj??''}"><span>€/m</span></div>
-      <span class="k">Prix à l’objectif</span><span class="v" id="s-obj"></span>
+      <label class="k" for="q-obj">Objectif de prix</label><div class="unit-in"><input id="q-obj" inputmode="decimal" value="${quote.obj??''}"><span>€/m</span></div>
+      <span class="k">Prix à l'objectif</span><span class="v" id="s-obj"></span>
       <div class="objline"><span id="s-objpct"></span></div>
-      <label class="k" for="q-prix" title="Laisser vide : le prix retenu suit l’objectif au mètre (ou, sans objectif, le prix calculé)">Imposer un autre prix HT</label><input id="q-prix" inputmode="decimal" placeholder="= calculé" value="${quote.prixRetenu??''}">
-    </div>
-    <div class="total"><div class="k">Prix retenu HT</div><div class="v" id="s-pr"></div>
-      <div class="m"><span id="s-prm"></span></div><div class="m"><span class="status" id="s-prixnote"></span></div><div class="m"><b id="s-rcpos"></b></div></div>
-    <div class="kv"><span class="k">Écart avec le prix calculé</span><span class="v" id="s-ecart"></span></div>
-    <div class="sm-t"><span class="ux-n">3</span><b>Ce qu’il reste</b><small>prix retenu − coûts − frais</small></div>
-    <div class="kv">
-      <span class="k">Coût du chantier</span><span class="v" id="s-cost3"></span>
-      <span class="k strong">= Marge brute</span><span class="v strong" id="s-marge"></span>
-      <span class="k" title="Prix retenu ÷ coût du chantier">Coefficient global (prix ÷ coût)</span><span class="v" id="s-coef"></span>
+      <label class="k strong" for="q-prix">Prix retenu HT</label><input id="q-prix" inputmode="decimal" placeholder="= calculé" value="${quote.prixRetenu??''}">
+      <div class="objline"><span class="status" id="s-prixnote"></span></div>
+      <span class="k">Écart vs calcul</span><span class="v" id="s-ecart"></span>
+      <span class="k">Marge brute</span><span class="v strong" id="s-marge"></span>
+      <span class="k">Coefficient sur coûts</span><span class="v" id="s-coef"></span>
       <div class="objline"><span class="status" id="s-coefnote"></span></div>
-      <div class="sm-hr"></div>
+      <label class="k" for="q-stm">Marge sous-traitance</label><div class="unit-in"><input id="q-stm" inputmode="decimal" value="${quote.stm??''}" placeholder="15"><span>%</span></div>
       <label class="k" for="q-com">Commission apporteur</label><div class="unit-in"><input id="q-com" inputmode="decimal" value="${quote.com||''}" placeholder="0"><span>%</span></div>
-      <label class="k" for="q-ffj">Frais fixes par jour (1 ensemble)</label><div class="unit-in"><input id="q-ffj" inputmode="decimal" value="${quote.ffj??''}" placeholder="${ffCalc().day}"><span>€/j</span></div>
+      <label class="k" for="q-ffj">Frais fixes (1 ensemble)</label><div class="unit-in"><input id="q-ffj" inputmode="decimal" value="${quote.ffj??''}" placeholder="${ffCalc().day}"><span>€/j</span></div>
       <div class="objline"><span class="status" id="s-ffnote"></span></div>
       <span class="k">Commission + frais fixes</span><span class="v" id="s-ded"></span>
-    </div>
-    <div class="sm-net"><span class="k">= Résultat net estimé</span><span class="v strong" id="s-net"></span></div>
-    <div class="kv sm-ttc">
+      <span class="k strong">Résultat net estimé</span><span class="v strong" id="s-net"></span>
       <label class="k" for="q-tva">TVA</label><select id="q-tva">${[20,10,5.5].map(r=>`<option value="${r}" ${+quote.tva===r?'selected':''}>${nf(r)} %</option>`).join('')}</select>
       <span class="k strong">Total TTC</span><span class="v strong" id="s-ttc"></span>
     </div>
@@ -2290,7 +2228,6 @@ function kProd(t){t=t||totals();const stV=stVente(t),pe=prixEff(t);return t.tp-s
 function unitVente(l,k){return isST(l)?(+l.price||0)*(1+stMarge()/100):(+l.price||0)*(+quote.coef[l.sec]||0)*k}
 function objPrix(t){t=t||totals();const b=Math.round((+quote.obj||0)*t.v.M);return b>0?r2(b+stVente(t)):0}
 function prixEff(t){const pObj=objPrix(t);return quote.prixRetenu!=null?+quote.prixRetenu:(pObj||t.tp)}
-let uxRec={};
 function updateSummary(t){
   t=t||totals();
   for(const s of SECS){
@@ -2310,21 +2247,13 @@ function updateSummary(t){
    const ce=$('#s-coef');if(ce){ce.textContent=cf?'× '+f2(cf):'–';ce.className='v '+(cf&&c1?(cf<c1?'bad':'good'):'')}
    const cn=$('#s-coefnote');if(cn){const b=[];if(cr)b.push('réel '+f2(cr));if(c1)b.push('à viser '+f2(c1)+(c2?' à '+f2(c2):''));if(cm)b.push('commission moyenne '+nf(cm)+' %');cn.textContent=b.length?'Dernier bilan : '+b.join(' · '):''}}
   $('#s-ttc').textContent=eur(pr*(1+(+quote.tva||0)/100));
-  {const a=$('#s-pr');if(a)a.textContent=eur(pr);const b=$('#s-prm');if(b)b.textContent=t.v.M?eur(pr/t.v.M)+' par mètre foré':'';const c=$('#s-cost3');if(c)c.textContent='− '+eur(t.tc)}
   const po=pObj, so=$('#s-obj');
   so.textContent=po?eur(po):'–';
   const sp=$('#s-objpct');sp.textContent=po?(t.tp<po?`Calcul ${nf(100*(po-t.tp)/po)} % sous l'objectif`:`Calcul ${nf(100*(t.tp-po)/po)} % au-dessus`):'';sp.className=po&&t.tp<po?'bad':'good';
   const com=pr*(+quote.com||0)/100, ff=ffDay()*t.v.JF, net=mg-com-ff;
-  /* prix de vente conseillé : prix qui paie le coût du chantier, sa part de frais fixes et la commission, et laisse 0, 5 ou 8 % de résultat net (arrondi à la centaine supérieure) */
-  {const base=t.tc+ff,c=(+quote.com||0)/100,rc=p=>{const d=1-c-p;return base>0&&d>0?Math.ceil(r2(base/d)/100)*100:0},pm=x=>t.v.M?' · '+nf(Math.round(x/t.v.M))+' €/m':'';
-   const R={0:rc(0),5:rc(.05),8:rc(.08),calc:r2(t.tp)};uxRec=R;{const e=$('#s-rcc');if(e)e.textContent=R.calc?eur0(R.calc)+pm(R.calc):'–'}
-   for(const k of [0,5,8]){const e=$('#s-rc'+k);if(e)e.textContent=R[k]?eur0(R[k])+pm(R[k]):'–'}
-   document.querySelectorAll('#v-devis [data-rec]').forEach(b=>b.disabled=!R[b.dataset.rec]);
-   const n=$('#s-rcnote');if(n)n.textContent=base>0?`Coût du chantier ${eur0(t.tc)} + frais fixes ${eur0(ff)}${c?' + commission '+nf(c*100)+' %':''}, plus 0, 5 ou 8 % de résultat net. Arrondi à la centaine.`:'';
-   const ps=$('#s-rcpos');if(ps){let tx='',cl='';if(R[0]&&pr>0){if(pr<R[0]){tx='Sous le seuil : ce prix ne couvre pas le coût et les frais fixes';cl='bad'}else if(pr<R[5]){tx='Au-dessus du seuil, mais sous le prix conseillé';cl='bad'}else if(pr<=R[8]){tx='Dans la fourchette conseillée';cl='good'}else{tx='Au-dessus du prix conseillé';cl='good'}}ps.textContent=tx;ps.className=cl}}
   const ffn=$('#s-ffnote');if(ffn)ffn.textContent=`1 ensemble de forage mobilisé : ${nf(ffDay())} € × ${t.v.JF} j (${t.v.J} de forage${t.v.JL?' + '+t.v.JL+' de logistique':''}) = ${eur(ff)}${t.v.M?' · '+nf(ff/t.v.M)+' €/m':''}${quote.ffj!=null&&quote.ffj!==''?' (saisi à la main, videz pour revenir à l’onglet Entreprise)':' (onglet Entreprise)'}`;
   $('#s-ded').textContent='− '+eur(com+ff);
-  const ne=$('#s-net');ne.textContent=`${eur(net)} · ${pr?nf(100*net/pr):0} %`;ne.className='v strong '+(net>=0?'good':'bad');{const bx=ne.closest('.sm-net');if(bx)bx.classList.toggle('neg',net<0)}
+  const ne=$('#s-net');ne.textContent=`${eur(net)} · ${pr?nf(100*net/pr):0} %`;ne.className='v strong '+(net>=0?'good':'bad');
   const d=vars();$('#d-M').textContent=nf(d.M)+' m';$('#d-J').textContent=d.J+' j';$('#d-ML').textContent=nf(d.M+d.L)+' m';$('#d-T').textContent=nf(d.T)+' m';$('#d-LF').textContent=`${nf(d.LF)} m Ø${d.D1}${d.D1auto?' (auto)':''}`;$('#d-LC').textContent=`${nf(d.LC)} m Ø${d.D2}${d.D2auto?' (auto)':''}`+(d.NC>1?` + ${nf(d.LCB)} m Ø${d.D2B}${d.D2Bauto?' (auto)':''}`:'');
   const na=$('#d-NA');if(na)na.value=d.NA;planLocks();const pin=$('#pl-info');if(pin)pin.innerHTML=planInfo();
   const c=$('#coupe');if(c)c.innerHTML=coupeSVG();
@@ -2353,6 +2282,7 @@ function renderDevis(){
   <div class="toolbar"><div class="title">${esc(quote.nom||'Nouveau chiffrage')}</div>
     <span class="status ${dirty?'dirty':''}" id="st">${dirty?'Modifications non enregistrées':quote.updated?'Enregistré le '+new Date(quote.updated).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):''}</span>
     <button class="btn ghost" id="b-new">Nouveau</button>
+    <button class="btn" id="b-imp" title="Lire un CCTP ou un de vos devis en PDF pour préremplir un chiffrage et estimer son coût">Importer CCTP / devis…</button>
     <button class="btn ghost" id="b-dup" ${quote.id?'':'disabled'}>Dupliquer</button>
     <button class="btn" id="b-csv">CSV</button>
     <button class="btn" id="b-pdfg" title="Une page à imprimer pour présenter le projet : titre, chantier, client, date, coordonnées. Sans prix.">Page de garde</button>
@@ -2535,6 +2465,7 @@ function onDevisClick(e){
     case 'b-csv':exportCSV();break;
     case 'b-pdf1':exportPDF('devis');break;
     case 'b-dpgf':go('dpgf');break;
+    case 'b-imp':go('imp');break;
     case 'b-pdf0':exportPDF('descriptif');break;
     case 'b-pdfh':exportPDF('hydro');break;
     case 'b-pdfm':exportPDF('materiel');break;
@@ -3172,7 +3103,7 @@ async function buildPdf(mode){const withPrices=mode==='devis',hydroOnly=mode==='
     /* liste de matériel seule : ni locations, ni carburant */
     const isFuel=l=>/fioul|fuel|gnr|gas-?oil|gazole|carburant/i.test((l.grp||'')+' '+(l.name||''));
     for(const [kd,ttl] of (fourn?[['mat','Matériel']]:[['mat','Matières et fournitures'],['loc','Locations et engins']])){const ls=all.filter(l=>(l.src==='extra'?(l.kind||'mat'):kindOf(l))===kd&&!(fourn&&isFuel(l)));if(!ls.length)continue;
-      h2(ttl);const rows=[];let g=null;for(const l of ls){const gg=l.src==='extra'?'Autres':l.grp;if(gg!==g){g=gg;rows.push({c:[g,'',''],b:true,fill:SOFT2,span:true})}rows.push(isPct(l)?[l.name||'—','forfait','1']:[l.name||'—',l.unit,nf(qtyOf(l,v))])}
+      h2(ttl);const rows=[];let g=null;for(const l of ls){const gg=l.src==='extra'?'Autres':l.grp;if(gg!==g){g=gg;rows.push({c:[g,'',''],b:true,fill:SOFT2,span:true})}rows.push([l.name||'—',l.unit,nf(qtyOf(l,v))])}
       table(mc,rows)}}
   if(achat){const ac=[{t:'Désignation',w:135.28},{t:'Quantité',w:55,a:'right'},{t:'PU achat',w:55,a:'right'},{t:'Total achat',w:62,a:'right'},{t:'PU vente',w:58,a:'right'},{t:'Total vente',w:65,a:'right'},{t:'Marge',w:55,a:'right'},{t:'%',w:30,a:'right'}];
     const kk=kProd(t),pct=(m,vt)=>vt>0?Math.round(100*m/vt)+' %':'';
@@ -3181,7 +3112,7 @@ async function buildPdf(mode){const withPrices=mode==='devis',hydroOnly=mode==='
       h2(s.label);const rows=[];let g=null,sa=0,sv=0;
       for(const l of ls){const gg=l.src==='extra'?'Lignes libres':l.grp;if(gg!==g){g=gg;rows.push({c:[g,'','','','','','',''],b:true,fill:SOFT2,span:true})}
         const q=qtyOf(l,v),pa=+l.price||0,ta=r2(q*pa),pv=r2(unitVente(l,kk)),tv=r2(q*unitVente(l,kk)),m=r2(tv-ta);sa+=ta;sv+=tv;
-        rows.push(isPct(l)?[(l.name||'—')+' ('+pctTxt(pa)+' de '+eur0(q)+' d’achats)','1 forfait',eur(ta),eur(ta),eur(tv),eur(tv),eur(m),pct(m,tv)]:[(l.name||'—')+(isST(l)?' (sous-traitance)':''),`${nf(q)} ${l.unit||''}`,eur(pa),eur(ta),eur(pv),eur(tv),eur(m),pct(m,tv)])}
+        rows.push([(l.name||'—')+(isST(l)?' (sous-traitance)':''),`${nf(q)} ${l.unit||''}`,eur(pa),eur(ta),eur(pv),eur(tv),eur(m),pct(m,tv)])}
       rows.push({c:[`Total ${s.label}`,'','',eur(sa),'',eur(sv),eur(sv-sa),pct(sv-sa,sv)],b:true,fill:SOFT});
       table(ac,rows)}
     const stv=stVente(t),com=pe*(+quote.com||0)/100,ff=ffDay()*v.JF,mg=pe-t.tc,net=mg-com-ff;
@@ -3200,7 +3131,7 @@ async function buildPdf(mode){const withPrices=mode==='devis',hydroOnly=mode==='
     h2(s.label);const rows=[];let g=null,st=0;
     for(const l of ls){const gg=l.src==='extra'?'Autres':l.grp;if(gg!==g){g=gg;rows.push({c:[g,'','','',''].slice(0,cols.length),b:true,fill:SOFT2,span:true})}
       const q=qtyOf(l,v);const pu=r2(unitVente(l,kProd()));const lt=r2(q*pu);st+=lt;
-      rows.push(isPct(l)?(withPrices?[l.name||'—','forfait','1',eur(lt),eur(lt)]:[l.name||'—','forfait','1']):withPrices?[l.name||'—',l.unit,nf(q),eur(pu),eur(lt)]:[l.name||'—',l.unit,nf(q)])}
+      rows.push(withPrices?[l.name||'—',l.unit,nf(q),eur(pu),eur(lt)]:[l.name||'—',l.unit,nf(q)])}
     if(withPrices)rows.push({c:[`Sous-total ${s.label}`,'','','',eur(st)],b:true});
     totHT+=st;table(cols,rows)}
   if(withPrices){ensure(90);y-=6;const bx=W-M-230;const tva=+quote.tva||0;
@@ -3430,7 +3361,7 @@ function renderTarifs(){
   ${SECS.map(s=>{const ls=items.map((it,i)=>({it,i})).filter(o=>o.it.sec===s.id);let g=null,rows='';const ngrp=new Set(ls.map(o=>o.it.grp)).size;
     for(const {it,i} of ls){if(it.grp!==g){g=it.grp;rows+=`<tr class="grp tgrp"><td colspan="6"><input class="gname" data-g="${esc(g)}" data-sec="${s.id}" value="${esc(g)}" aria-label="Nom de la catégorie" title="Renommer la catégorie"></td><td class="r" colspan="2"><button class="btn sm ghost" data-tadd="${s.id}" data-grp="${esc(g)}">+ Article</button></td></tr>`}
       const r=evalRule(it.rule,v);const bad=it.rule&&!isFinite(r);
-      rows+=`<tr data-i="${i}"><td><input data-t="name" value="${esc(it.name)}" aria-label="Désignation"></td><td style="width:80px"><input data-t="unit" value="${esc(it.unit)}" aria-label="Unité"></td><td style="width:130px"><select class="kd" data-t="kind" aria-label="Type">${KINDS.map(([k,lb])=>`<option value="${k}" ${kindOf(it)===k?'selected':''}>${lb}</option>`).join('')}</select></td><td style="width:110px"><input class="pr" data-t="price" inputmode="decimal" value="${esc(String(it.price).replace('.',','))}" aria-label="Prix HT"></td><td style="width:90px"><input class="pr" data-t="qty" inputmode="decimal" value="${it.qty?esc(String(it.qty).replace('.',',')):''}" placeholder="—" aria-label="Quantité par défaut"></td><td style="width:26%"><input class="rl ${bad?'err':''}" data-t="rule" value="${esc(it.rule)}" placeholder="—" aria-label="Règle"></td><td class="ev">${it.rule?(bad?'erreur':nf(r)):''}${isPct({rule:it.rule})?'<br><small title="Prix 0,03 = 3 % des achats">× '+pctTxt(it.price)+'</small>':''}</td><td style="width:34px"><button class="reset" data-tdel="${i}" title="Supprimer l’article" aria-label="Supprimer l’article">✕</button></td></tr>`}
+      rows+=`<tr data-i="${i}"><td><input data-t="name" value="${esc(it.name)}" aria-label="Désignation"></td><td style="width:80px"><input data-t="unit" value="${esc(it.unit)}" aria-label="Unité"></td><td style="width:130px"><select class="kd" data-t="kind" aria-label="Type">${KINDS.map(([k,lb])=>`<option value="${k}" ${kindOf(it)===k?'selected':''}>${lb}</option>`).join('')}</select></td><td style="width:110px"><input class="pr" data-t="price" inputmode="decimal" value="${esc(String(it.price).replace('.',','))}" aria-label="Prix HT"></td><td style="width:90px"><input class="pr" data-t="qty" inputmode="decimal" value="${it.qty?esc(String(it.qty).replace('.',',')):''}" placeholder="—" aria-label="Quantité par défaut"></td><td style="width:26%"><input class="rl ${bad?'err':''}" data-t="rule" value="${esc(it.rule)}" placeholder="—" aria-label="Règle"></td><td class="ev">${it.rule?(bad?'erreur':nf(r)):''}</td><td style="width:34px"><button class="reset" data-tdel="${i}" title="Supprimer l’article" aria-label="Supprimer l’article">✕</button></td></tr>`}
     return `<div class="card sec"><div class="sec-h"><span class="sw" style="background:var(--${s.id})"></span><div><h2>${s.label}</h2><div class="sub">${ngrp} catégories · ${ls.length} articles</div></div></div>
     <div class="tbl-wrap"><table class="tar"><thead><tr><th>Désignation</th><th>Unité</th><th>Type</th><th class="r">Prix HT</th><th class="r">Qté défaut</th><th>Règle de quantité</th><th class="r">Test</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
     <div class="sec-f"><button class="btn sm" data-tnewgrp="${s.id}">+ Nouvelle catégorie</button></div></div>`}).join('')}`;
@@ -3500,14 +3431,14 @@ async function onTarifsClick(e){
 /* ---------- nav ---------- */
 function go(v){view=v;store.set('view',v);
   for(const n of ['devis','dmd','liste','deb','tarifs','soc']){$('#v-'+n).hidden=n!==v;$('#tab-'+n).setAttribute('aria-selected',n===v)}
-  if(v==='devis')renderDevis();if(v==='liste')renderListe();if(v==='dmd')renderDmd();if(v==='deb')renderDeb();if(v==='tarifs')renderTarifs();if(v==='dvp'){dvpConfirm=false;renderDvp()}if(v==='soc')renderSoc();{const dp=$('#v-dpgf');if(dp){dp.hidden=v!=='dpgf';if(v==='dpgf'){$('#tab-devis').setAttribute('aria-selected',true);renderDpgf();dpEnsure().then(renderDpgf)}}}window.scrollTo(0,0)}
+  if(v==='devis')renderDevis();if(v==='liste')renderListe();if(v==='dmd')renderDmd();if(v==='deb')renderDeb();if(v==='tarifs')renderTarifs();if(v==='dvp'){dvpConfirm=false;renderDvp()}if(v==='soc')renderSoc();{const dp=$('#v-dpgf');if(dp){dp.hidden=v!=='dpgf';if(v==='dpgf'){$('#tab-devis').setAttribute('aria-selected',true);renderDpgf();dpEnsure().then(renderDpgf)}}}{const ip=$('#v-imp');if(ip){ip.hidden=v!=='imp';if(v==='imp'){$('#tab-devis').setAttribute('aria-selected',true);renderImp()}}}window.scrollTo(0,0)}
 document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>go(t.dataset.v)));
 const vd=$('#v-devis');vd.addEventListener('input',onDevisInput);vd.addEventListener('change',onDevisChange);vd.addEventListener('click',onDevisClick);
 $('#v-liste').addEventListener('click',onListeClick);dmdBind();
 {const vb=$('#v-deb');vb.addEventListener('input',onDebInput);vb.addEventListener('change',onDebChange);vb.addEventListener('click',onDebClick)}$('#v-liste').addEventListener('input',e=>{if(e.target.id==='l-filter'){listFilter=e.target.value;const p=e.target.selectionStart;renderListe();const i=$('#l-filter');i.focus();i.setSelectionRange(p,p)}});
 $('#v-tarifs').addEventListener('input',onTarifsInput);$('#v-tarifs').addEventListener('change',e=>{if(e.target.id==='t-import'&&e.target.files[0]){importTarifs(e.target.files[0]);e.target.value=''}});$('#v-tarifs').addEventListener('click',onTarifsClick);
 $('#v-dvp').addEventListener('input',onDvpInput);$('#v-dvp').addEventListener('change',onDvpInput);$('#v-dvp').addEventListener('click',onDvpClick);
-$('#v-dpgf').addEventListener('change',onDpgfChange);$('#v-dpgf').addEventListener('click',onDpgfClick);
+$('#v-dpgf').addEventListener('change',onDpgfChange);$('#v-dpgf').addEventListener('click',onDpgfClick);impBind();
 $('#v-soc').addEventListener('input',onSocInput);$('#v-soc').addEventListener('click',onSocClick);
 
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -4018,6 +3949,334 @@ function onDpgfClick(e){const b=e.target.closest('button');if(!b)return;
   if(b.id==='dp-colsb'){dpColsOpen=!dpColsOpen;dpRerender();return}}
 async function openDpgf(){go('dpgf')}
 
+/* ---------- Import d'un CCTP ou d'un devis PDF : lecture et repérage (sans interface) ---------- */
+const impNorm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[\u2019\u2018\u02bc]/g,"'").replace(/[\u00a0\u202f\u2009]/g,' ').replace(/\s+/g,' ').trim();
+const IMP_WORDS={deux:2,trois:3,quatre:4,cinq:5,six:6,sept:7,huit:8,neuf:9,dix:10,onze:11,douze:12,treize:13,quatorze:14,quinze:15,seize:16,vingt:20};
+const impNum=s=>{if(s==null)return null;const t=String(s).replace(/[\s\u00a0\u202f]/g,'').replace(',','.');const n=parseFloat(t);return isFinite(n)?n:null};
+const impInt=s=>{const w=IMP_WORDS[impNorm(s)];return w||parseInt(s,10)||null};
+/* texte d'un PDF page par page (pdf.js) : lignes regroupées par hauteur, taille des caractères gardée pour repérer le titre */
+async function impPdfPages(L,data,max=400){const doc=await L.getDocument({data}).promise;const pages=[];
+  for(let p=1;p<=Math.min(doc.numPages,max);p++){const tc=await (await doc.getPage(p)).getTextContent();const rows=[];let cur=null;
+    for(const it of tc.items){const s=it.str;if(s==null)continue;const y=Math.round(it.transform[5]),h=Math.abs(it.transform[3])||it.height||0;
+      if(!cur||Math.abs(y-cur.y)>2){cur={y,t:'',h:0};rows.push(cur)}
+      cur.t+=(cur.t&&!/\s$/.test(cur.t)&&!/^\s/.test(s)?' ':'')+s;if(s.trim()&&h>cur.h)cur.h=h;if(it.hasEOL)cur=null}
+    pages.push({n:p,rows:rows.map(r=>({t:r.t.replace(/[ \t\u00a0\u202f]+/g,' ').trim(),h:r.h})).filter(r=>r.t)})}
+  return {pages,total:doc.numPages}}
+/* lignes répétées sur beaucoup de pages (en-têtes, pieds de page) : retirées pour que les phrases coupées par un saut de page se recollent */
+function impStrip(pages){if(pages.length<4)return pages;const cnt=new Map();const key=t=>impNorm(t).replace(/\d+/g,'#');
+  pages.forEach(p=>{new Set(p.rows.map(r=>key(r.t))).forEach(k=>cnt.set(k,(cnt.get(k)||0)+1))});const lim=Math.max(3,pages.length*.3);
+  return pages.map(p=>({n:p.n,rows:p.rows.filter(r=>(cnt.get(key(r.t))||0)<lim)}))}
+const IMP_GEO=/geotherm|forages?\b|capteurs? verticaux|coulis|cimentation|sondes? (verticale|double)|double u\b|champ de sondes?/g;
+/* pages qui parlent de géothermie (un CCTP de lot CVC fait plus de 100 pages dont 5 ou 6 utiles) */
+function impGeoPages(pages){const sc=pages.map(p=>(impNorm(p.rows.map(r=>r.t).join(' ')).match(IMP_GEO)||[]).length);
+  let keep=pages.filter((p,i)=>sc[i]>=4);if(!keep.length)keep=pages.filter((p,i)=>sc[i]>=1);
+  /* sommaires : beaucoup de points de conduite, peu de phrases */
+  const toc=p=>{const t=p.rows.map(r=>r.t).join(' ');return (t.match(/\.{6,}|…{3,}/g)||[]).length>=6};
+  /* lot entièrement consacré au forage : tout le document ; sinon les pages repérées et les pages prises entre deux d'entre elles */
+  if(keep.length>=pages.length*.35)keep=pages.slice();
+  else{const ns=new Set(keep.map(p=>p.n));const l=[...ns].sort((a,b)=>a-b);for(let i=1;i<l.length;i++)if(l[i]-l[i-1]<=3)for(let k=l[i-1]+1;k<l[i];k++)ns.add(k);if(l.length)ns.add(l[l.length-1]+1);keep=pages.filter(p=>ns.has(p.n))}
+  return keep.filter(p=>!toc(p))}
+/* texte continu avec repère de page : [{p, a, b}] donne la page de chaque caractère */
+function impFlow(pages){let txt='';const map=[];for(const p of pages){const a=txt.length;txt+=p.rows.map(r=>r.t).join('\n')+'\n';map.push({p:p.n,a,b:txt.length})}return {txt,map,pageAt:i=>{const m=map.find(x=>i>=x.a&&i<x.b);return m?m.p:null}}}
+/* phrase autour d'une position, pour montrer d'où vient la valeur */
+function impCtx(txt,i,len){let a=i,b=i+len;const stop=/[.;!?\n]/;let n=0;
+  while(a>0&&i-a<170){if(stop.test(txt[a-1])){if(txt[a-1]!=='\n'||++n>1)break}a--}n=0;
+  while(b<txt.length&&b-i<220){if(stop.test(txt[b])){if(txt[b]!=='\n'||++n>1)break}b++}
+  return txt.slice(a,b).replace(/\s+/g,' ').trim()}
+function impAll(F,re,fn){let m;re.lastIndex=0;const out=[];while((m=re.exec(F.txt))){const r=fn(m);if(r!=null)out.push({...r,src:impCtx(F.txt,m.index,m[0].length),page:F.pageAt(m.index)});if(m.index===re.lastIndex)re.lastIndex++}return out}
+const IMP_NB='(\\d{1,3}|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|vingt)';
+const IMP_BAD=/moins de|plus de|superieur|inferieur|jusqu|minim|maxim|tous les|toutes les|entre |espacement|distance|ecart|par tranche|au-dela|au dela|dn ?\d+ ?$/;
+/* nombre de forages et profondeur */
+function impNP(F){const c=[];
+  /* « 4 u – DN 40 – 160 m » */
+  c.push(...impAll(F,/(\d{1,3})\s*(?:u|unités?|sondes?|forages?)\s*[–—-]\s*(?:DN|Ø|DE)\s*(\d{2})\s*[–—-]\s*(\d{2,3})\s*m\b/gi,m=>({N:+m[1],P:+m[3],ds:+m[2],w:5})));
+  /* « 5 sondes géothermiques, de profondeur 140 ml chacune », « 2 sondes de 100 m », « 12 forages de 150 m » */
+  c.push(...impAll(F,new RegExp('\\b'+IMP_NB+'\\s+(sondes?|forages?|puits|capteurs? verticaux)\\b([^.;:\\n]{0,90}?)\\b(\\d{2,3})\\s*(?:ml|m\\b|mètres?|metres?)(?!\\s*[²³/]|\\d)','gi'),m=>{
+    if(IMP_BAD.test(impNorm(m[3])))return null;const N=impInt(m[1]),P=+m[4];if(!N||N>300||P<30||P>400)return null;return {N,P,w:/profond|chacun|de \d/.test(impNorm(m[3]+' '+m[4]))?4:3}}));
+  /* valeurs séparées */
+  const Ps=impAll(F,/(?:profondeur(?: atteinte| unitaire| des? (?:forages?|sondes?)| de chaque (?:forage|sonde))?|longueur(?: des? sondes?| unitaire)?)\s*(?:de |d'environ |:)\s*(\d{2,3})\s*(?:ml|m\b|mètres?)/gi,m=>{const P=+m[1];return P>=30&&P<=400?{P,w:2}:null});
+  const Ns=[...impAll(F,new RegExp('nombre de (?:sondes?|forages?)[^\\d\\n]{0,25}'+IMP_NB.replace('|deux','\\b|deux'),'gi'),m=>({N:impInt(m[1]),w:2})),
+    ...impAll(F,new RegExp('(?:composée?s?|constituée?s?|raccordée?s?)[^.\\n]{0,40}?(?:de|à)\\s+'+IMP_NB+'\\s+sondes?','gi'),m=>({N:impInt(m[1]),w:2})),
+    ...impAll(F,new RegExp('(?:collecteur|distributeur|nourrice)[^.\\n]{0,25}?\\b'+IMP_NB+'\\s+(?:sondes?|départs?|sorties?|circuits?)','gi'),m=>({N:impInt(m[1]),w:1}))].filter(x=>x.N&&x.N<=300);
+  return {pairs:c,Ps,Ns}}
+function impPick(list,k){const m=new Map();for(const x of list){const o=m.get(x[k])||{v:x[k],w:0,n:0,first:x};o.w+=x.w;o.n++;m.set(x[k],o)}return [...m.values()].sort((a,b)=>b.w-a.w)}
+const IMP_PTS=[
+  ['tubage','Tubage acier à l’avancement / pré-tubage',/tubage (acier )?(a|à) l['’]avancement|pr[ée][- ]?tubage/i],
+  ['gyro','Contrôle de verticalité (sonde gyroscopique)',/gyroscopi|verticalit[ée] (parfaite|de l['’]ensemble|des forages)|contr[ôo]le de (la )?verticalit/i],
+  ['coupe','Coupes géologiques des forages',/coupes? (g[ée]ologique|lithologique)|donn[ée]es g[ée]ologiques sur chaque forage/i],
+  ['benne','Benne de décantation / traitement des boues',/benne de d[ée]cantation|bassins? de (r[ée]tention|d[ée]cantation)|traitement des boues/i],
+  ['rejet','Autorisation de rejet des eaux de forage',/autorisation de (d[ée]versement|rejet)|rejet d['’]eau/i],
+  ['pertes','Cimentation en pertes (packer, chaussette, tubage) à prévoir',/cimentation en pertes?|packer|chaussette g[ée]otextile/i],
+  ['plateforme','Plateformes de travail pour la foreuse',/plate-?formes? (de travail|stables?|n[ée]cessaire)/i],
+  ['enrobe','Dépose et repose d’enrobé / de bordures',/d[ée]pose\s*\/?\s*(et )?repose (d['’]|de l['’])?(enrob|bordure)|rev[êe]tements? bitumineux/i],
+  ['remise','Remise en état du site (espaces verts, pelouse)',/remise en [ée]tat (du site|du terrain|[àa] l['’]identique)/i],
+  ['huissier','Constat d’huissier avant et après travaux',/constat d['’](huissier|commissaire)/i],
+  ['geometre','Implantation des forages par un géomètre',/g[ée]om[èe]tre/i],
+  ['regard','Regard béton à l’entrée de la chaufferie',/regards? (b[ée]ton|pr[ée]fabriqu[ée]|de branchement)/i],
+  ['chambre','Chambre collectrice enterrée',/chambre collectrice/i],
+  ['collch','Collecteur en chaufferie / local technique (chaque sonde ramenée jusqu’au local)',/collecteur[^.\n]{0,40}(en|dans la|dans le|situ[ée] en) (chaufferie|local technique)|en applique murale en chaufferie/i],
+  ['preisole','Canalisations enterrées pré-isolées',/pr[ée][- ]?isol[ée]e?s?/i],
+  ['vannes','Vannes d’équilibrage avec lecture de débit par sonde',/vannes? d['’][ée]quilibrage|d[ée]bitm[èe]tre|lecture de d[ée]bit|setter/i],
+  ['equil','Équilibrage du champ de sondes (seconde intervention)',/[ée]quilibrage (du champ|des circuits|de l['’]ensemble des sondes|hydraulique)/i],
+  ['occupe','Travaux en site occupé / pendant les vacances scolaires',/site occup[ée]|vacances scolaires/i],
+  ['formation','Formation des utilisateurs',/session de formation|formation du personnel/i],
+  ['soged','Gestion des déchets (SOGED)',/\bSOGED\b|sch[ée]ma d['’]organisation et de gestion des d[ée]chets/i],
+  ['zo','Zone orange évoquée (avis d’expert agréé)',/zone orange/i],
+  ['certif','Certification demandée (Certiforage / Qualiforage / RGE)',/certiforage|qualiforage|qualit['’]?enr|\bRGE\b/i],
+  ['dia','Diamètre de forage imposé',/diam[èe]tre (du puits )?de forage[^.\n]{0,40}\d|6\s*(½|1\/2)\s*(['’"”]{1,2}|pouces)|\b1(52|65)[.,]?\d?\s*mm/i],
+  ['espace','Écarteurs / centreurs sur les sondes',/[ée]carteurs?|centreurs?/i],
+  ['epreuve','Essais de pression des sondes (PV)',/essai de pression|test (en|de) pression|[ée]preuve de pression/i]];
+/* lecture d'un CCTP : renvoie les valeurs proposées, chacune avec la phrase d'origine et les autres valeurs possibles */
+function impCctp(allPages,name){const pages=impStrip(allPages),geo=impGeoPages(pages),F=impFlow(geo),FN={txt:impNorm(F.txt)};const out={kind:'cctp',name,f:{},pts:[],geoPages:geo.map(p=>p.n),total:allPages.length,txt:F.txt};
+  const set=(k,v,src,page,alts)=>{out.f[k]={v,src:src||'',page:page||null,alts:alts||[]}};
+  const np=impNP(F);const prs=np.pairs.slice().sort((a,b)=>b.w-a.w);
+  const Nl=impPick([...np.pairs,...np.Ns],'N'),Pl=impPick([...np.pairs,...np.Ps],'P');
+  const alt=(l,u)=>l.map(o=>({v:o.v,src:o.first.src,page:o.first.page,lab:o.v+u+(o.n>1?` (${o.n} fois)`:'')}));
+  if(Nl.length)set('N',Nl[0].v,Nl[0].first.src,Nl[0].first.page,alt(Nl,''));else set('N',null);
+  if(Pl.length)set('P',Pl[0].v,Pl[0].first.src,Pl[0].first.page,alt(Pl,' m'));else set('P',null);
+  /* diamètre des sondes */
+  const ds=[...prs.filter(x=>x.ds).map(x=>({d:x.ds,w:5,src:x.src,page:x.page})),
+    ...impAll(F,/sondes?[^.\n]{0,60}?\b(?:DN|DE|Ø)\s*(25|32|40|50)\b/gi,m=>({d:+m[1],w:2})),
+    ...impAll(F,/diam(?:ètre|\.)?\s*(?:des tuyaux|des tubes|ext[ée]rieur)?\s*:?\s*(?:diam\.?\s*)?(25|32|40|50)\b(?!\s*(?:m\b|cm))/gi,m=>({d:+m[1],w:1})),
+    ...impAll(F,/\b(25|32|40|50)\s*[x×]\s*\d[.,]\d\b/gi,m=>({d:+m[1],w:2}))];
+  const dl=impPick(ds,'d');if(dl.length)set('ds',dl[0].v,dl[0].first.src,dl[0].first.page,alt(dl,''));else set('ds',null);
+  const DS=out.f.ds.v||((out.f.P.v||0)>150?40:32);
+  /* liaisons sondes → collecteur */
+  const d1=[...impAll(F,/diam[èe]tre\s*(\d{2,3})\s*mm pour des sondes en DN\s*(\d{2})/gi,m=>+m[2]===DS?{d:+m[1],w:5}:null),
+    ...impAll(F,/(?:liaisons?|conduites?|canalisations?|tubes? de liaison)[^.\n]{0,70}?\b(?:DE|DN|Ø|diam[èe]tre)\s*(32|40|50|63)\b/gi,m=>/chaufferie[^.]{0,30}$/.test(impNorm(m[0]))&&/collect|chambre/.test(impNorm(m[0]))?null:{d:+m[1],w:2})];
+  const d1l=impPick(d1,'d');if(d1l.length)set('D1',d1l[0].v,d1l[0].first.src,d1l[0].first.page,alt(d1l,''));else set('D1',null);
+  /* collecteur → chaufferie */
+  const d2=[...impAll(F,/(?:chambre collectrice|collecteur)[^.\n]{0,110}?(?:chaufferie|b[âa]timent|local technique)[^.]{0,200}?diam[èe]tre\s*(\d{2,3})\b/gi,m=>({d:+m[1],w:4})),
+    ...impAll(F,/liaisons? chaufferie[^.\n]{0,60}?diam[èe]tre\s*(\d{2,3})/gi,m=>({d:+m[1],w:3}))].filter(x=>[40,50,63,75,90,110,125,160].includes(x.d));
+  const d2l=impPick(d2,'d');if(d2l.length)set('D2',d2l[0].v,d2l[0].first.src,d2l[0].first.page,alt(d2l,''));else set('D2',null);
+  /* espacement entre forages */
+  const es=impAll(F,/espacement[^.\n]{0,60}?(\d{1,2})\s*(?:m\b|mètres?)/gi,m=>{const e=+m[1];return e>=5&&e<=30?{e,w:1}:null});
+  if(es.length)set('E',es[0].e,es[0].src,es[0].page);else set('E',null);
+  /* TRT */
+  const M=(out.f.N.v||0)*(out.f.P.v||0);
+  const no=impAll(F,/aucun (?:test de r[ée]ponse thermique|TRT)|(?:test de r[ée]ponse thermique|TRT)[^.\n]{0,15}(?:\n\s*)?sans objet|pas de (?:test de r[ée]ponse thermique|TRT)/gi,m=>({w:1}));
+  const cond=impAll(F,/(?:TRT|test de r[ée]ponse thermique)[^.\n]{0,40}obligatoire pour[^.\n]{0,60}?sup[ée]rieur[e]? [àa]\s*(\d[\d ]{2,6})\s*(?:ml|m\b)/gi,m=>({thr:impNum(m[1]),w:1}));
+  const yes=impAll(F,/(?:TRT|test de r[ée]ponse thermique)[^.\n]{0,90}?(?:sera r[ée]alis[ée]|[àa] r[ée]aliser|[àa] pr[ée]voir|est pr[ée]vu|[àa] la charge du pr[ée]sent lot|devra [êe]tre r[ée]alis[ée])/gi,m=>/aucun|ne sera/.test(impNorm(m[0]))?null:{w:1});
+  if(cond.length&&M>cond[0].thr)set('trt','oui',cond[0].src+` — ${M} m prévus`,cond[0].page);
+  else if(no.length)set('trt','non',no[0].src,no[0].page);else if(yes.length)set('trt','oui',yes[0].src,yes[0].page);
+  else if(cond.length)set('trt','non',cond[0].src+` — ${M} m prévus`,cond[0].page);else set('trt',null);
+  /* glycol */
+  const gl=impAll(F,/[^.\n]{0,90}(?:glycol|antigel|caloporteur)[^.\n]{0,110}/gi,m=>({t:m[0],w:1}));
+  const hors=gl.find(x=>/(a|à) la charge du lot (cvc|chauffage|plomberie|n° ?1\b)|par le lot (cvc|chauffage)|hors (pr[ée]sent )?lot/i.test(x.t));
+  const dose=impAll(F,/(?:glycol|antigel|mpg)[^.\n]{0,80}?(\d{2})\s*%/gi,m=>{const p=+m[1];return p>=15&&p<=45?{p,w:1}:null});
+  const prot=impAll(F,/protection (?:[àa]|jusqu['’][àa]|de)\s*[-–]\s*(\d{1,2})\s*°\s*C/gi,m=>({t:+m[1],w:1}));
+  set('gly',hors?'non':'oui',(hors||gl.find(x=>/remplissage|fourniture|mise en/i.test(x.t))||gl[0]||{}).src||'',(hors||gl[0]||{}).page);
+  if(dose.length)set('conc',dose[0].p,dose[0].src,dose[0].page);else if(prot.length)set('conc',prot[0].t>=20?40:prot[0].t>=17?35:prot[0].t>=13?30:25,prot[0].src+` — dosage déduit d’une protection à −${prot[0].t} °C`,prot[0].page);else set('conc',null);
+  /* coulis */
+  const cl=impAll(F,/conductivit[ée](?: thermique)?\s*[:≥>=]*\s*(?:de\s*)?(\d[.,]\d{1,2})\s*W/gi,m=>({l:impNum(m[1]),w:1}));
+  if(cl.length)out.coulis={v:cl[0].l,src:cl[0].src,page:cl[0].page};
+  /* points particuliers */
+  for(const [id,lab,re] of IMP_PTS){const g=new RegExp(re.source,'gi');const h=impAll(F,g,m=>({w:1}));if(h.length)out.pts.push({id,lab,src:h[0].src,page:h[0].page,n:h.length,on:id!=='espace'&&id!=='epreuve'&&id!=='certif'})}
+  /* chantier : gros titres de la première page, maître d'ouvrage, commune, lot */
+  const p1=allPages[0]||{rows:[]},head=allPages.slice(0,3).map(p=>p.rows.map(r=>r.t).join('\n')).join('\n');
+  const skip=/cahier des clauses|c\.?c\.?t\.?p|^lot\b|^lot n|\bdce\b|d\.c\.e|indice|^phase|dossier de consultation|^page\b|ingenieur|ingenierie|maitre d|maitrise d|^date|^affaire|^n° ?:|@|^tel\b|siret|copyright/;
+  const cand=p1.rows.map((r,i)=>({...r,i})).filter(r=>r.h>0&&r.t.length>4&&!skip.test(impNorm(r.t))&&/[a-zA-ZÀ-ÿ]{4}/.test(r.t));
+  const tc=s=>s.toLowerCase().replace(/(^|[\s(-])([a-zà-ÿ])/g,(a,b,c)=>b+c.toUpperCase());
+  const reCp=/\b(\d{2})\s?(\d{3})\s*[-–]?\s*([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ’' -]{2,32})/,reDep=/\b([A-ZÀ-Ý][A-Za-zÀ-ÿ’'-]{2,30})\s*\((\d{2})\)/;
+  let nom='',lieu='',lsrc='';
+  if(cand.length){const top=cand.slice().sort((a,b)=>b.h-a.h)[0];const grp=[top];
+    for(let k=top.i+1;k<p1.rows.length&&grp.length<4;k++){const r=p1.rows[k];if(Math.abs(r.h-top.h)<=top.h*.07&&!skip.test(impNorm(r.t)))grp.push(r);else break}
+    for(let k=top.i-1;k>=0&&grp.length<4;k--){const r=p1.rows[k];if(Math.abs(r.h-top.h)<=top.h*.07&&!skip.test(impNorm(r.t)))grp.unshift(r);else break}
+    const adr=/^\s*\d{2}\s?\d{3}\b|\b(rue|chemin|avenue|boulevard|place|impasse|route|all[ée]e)\b/i;
+    nom=grp.filter(r=>!adr.test(r.t)).map(r=>r.t).join(' ').replace(/^g[ée]othermie\s*(?=[A-ZÀ-Ý])/i,'').replace(/\s+/g,' ').trim().slice(0,90);
+    const g=grp.map(r=>r.t).join(' ');const d=reDep.exec(g),c=reCp.exec(g);
+    if(d){lieu=tc(d[1])+' ('+d[2]+')';lsrc='Titre de la première page'}else if(c){lieu=tc(c[3].trim())+' ('+c[1]+')';lsrc='Titre de la première page'}}
+  if(!nom||nom.length<6){const kw=/((?:construction|r[ée]habilitation|r[ée]novation|extension|restructuration|am[ée]nagement|cr[ée]ation)\s+(?:d['’]une? |du |de la |de l['’]|des |d['’]|de )[^\n.]{4,70})/i.exec(p1.rows.map(r=>r.t).join('\n'));if(kw)nom=kw[1].trim()}
+  if(nom){nom=nom.charAt(0).toUpperCase()+nom.slice(1).toLowerCase();nom=nom.replace(/([a-zà-ÿ’'-]+)(\s*\(\d\d\))/,(a,b,c)=>tc(b)+c)}
+  set('nom',nom||name.replace(/\.pdf$/i,'').replace(/[_-]+/g,' '),nom?'Titre de la première page':'Nom du fichier',nom?1:null);
+  const mo=/ma[îi]tres? d['’]ouvrage\s*:?\s*\n?\s*([^\n]{3,70})/i.exec(head);const cli=mo&&!/^(ma[îi]tre|lot|m\.|mme)/i.test(mo[1])?mo[1].trim():'';
+  set('client',cli&&cli===cli.toUpperCase()?tc(cli).replace(/\b(De|Du|Des|La|Le|Les|D')\b/g,x=>x.toLowerCase()):cli,mo?'Maître d’ouvrage':'',mo?1:null);
+  if(!lieu&&mo){const c=reCp.exec(head.slice(mo.index,mo.index+260));if(c){lieu=tc(c[3].trim().replace(/\s+(cedex|france)\b.*$/i,''))+' ('+c[1]+')';lsrc='Adresse du maître d’ouvrage'}}
+  if(!lieu){const d=reDep.exec(head);if(d){lieu=tc(d[1])+' ('+d[2]+')';lsrc='Première page'}}
+  set('lieu',lieu,lsrc,lieu?1:null);
+  const be=/(?:BET?\b[^\n:]{0,25}|bureau d['’][ée]tudes[^\n:]{0,25}|ma[îi]trise d['’](?:œ|oe)uvre[^\n:]{0,20})\s*:\s*([^\n]{3,60})/i.exec(head);set('archi',be?be[1].trim():'',be?'Première page':'',be?1:null);
+  const lot=/\bLOT\s*(?:N\s*°?|n°)?\s*(\d{1,2})\s*[:–—-]?\s*([^\n]{3,70})/i.exec(head);if(lot)out.lot=('Lot n°'+lot[1]+' : '+lot[2].trim()).replace(/\s+/g,' ');
+  return out}
+
+/* ----- devis PDF (Hydreau Forage : Evoliz ou devis généré par le logiciel) ----- */
+const IMP_AMT='(-?\\d{1,3}(?:[ \\u00a0\\u202f]?\\d{3})*,\\d{2})';
+const IMP_SKIPL=/^(sarl milo|page \d+$|n°tva|capital de|\d+\/\d+$|devis$|siret|rcs )/i;
+function impDevis(allPages,name){const rows=[];allPages.forEach(p=>p.rows.forEach(r=>{if(!IMP_SKIPL.test(r.t))rows.push({t:r.t,p:p.n})}));const txt=rows.map(r=>r.t).join('\n');
+  const out={kind:'devis',name,f:{},lines:[],txt,total:allPages.length};
+  const reA=new RegExp('^(.*?)\\s*(?:\\b(ens|u|ml|m|m²|m2|m³|m3|forfait|ft|fft|l|j|h|kg|t)\\s+)?(\\d{1,3}(?:[ \\u00a0\\u202f]?\\d{3})*(?:,\\d{1,3})?)\\s+'+IMP_AMT+'\\s*€?\\s+'+IMP_AMT+'\\s*€\\s*$','i');
+  const reI=/^(.*?)\s*\b(ens|u|ml|m|forfait|ft)\s+(\d[\d ]*(?:,\d+)?)\s+(inclus|pm|p\.m\.?|compris)\s*$/i;
+  let buf=[],sec='',started=false;
+  const flush=(q,pu,tot,unit,incl,page)=>{const isD=t=>/^\s*[-–—•·*]/.test(t);const k=buf.findIndex(isD);const head=(k<0?buf:buf.slice(0,k)).filter(t=>t.trim());
+    let nm=head.length?head[head.length-1]:(buf[0]||'');if(head.length>1){sec=head[head.length-2]}
+    const desc=(k<0?[]:buf.slice(k)).map(t=>t.replace(/^\s*[-–—•·*]\s*/,'').trim()).filter(Boolean);
+    const num=(/^(\d+(?:\.\d+)*)\s+/.exec(nm)||[])[1]||'';nm=nm.replace(/^\d+(?:\.\d+)*\s+/,'').replace(/\s*R[ée]f\.?\s*CCTP.*$/i,'').trim();
+    out.lines.push({num,name:nm||'(sans désignation)',desc,sec:sec.replace(/^\d+(?:\.\d+)*\s+/,''),unit:unit||'',q,pu,tot,incl:!!incl,page});buf=[]};
+  for(const r of rows){const t=r.t;
+    if(/^(base ht\b|total ht\b|r[ée]capitulatif|total tva|total ttc)/i.test(t)){if(started)break;else continue}
+    if(/^sous[- ]?total/i.test(t)||/^(n° ?)?d[ée]signation\b.*\b(qt[ée]|pu)\b/i.test(t)||/^nature des op[ée]rations/i.test(t)){buf=[];continue}
+    let m=reA.exec(t);
+    if(m){if(m[1].trim())buf.push(m[1].trim());started=true;flush(impNum(m[3]),impNum(m[4]),impNum(m[5]),m[2],false,r.p);continue}
+    m=reI.exec(t);if(m){if(m[1].trim())buf.push(m[1].trim());started=true;flush(impNum(m[3]),0,0,m[2],true,r.p);continue}
+    buf.push(t);if(buf.length>40)buf=buf.slice(-40)}
+  const set=(k,v,src)=>{out.f[k]={v,src:src||'',page:null,alts:[]}};
+  const A=new RegExp(IMP_AMT);const tot=new RegExp('TOTAL HT[^\\d\\n]*'+IMP_AMT,'i').exec(txt);out.ht=tot?impNum(tot[1]):null;
+  out.sum=Math.round(out.lines.reduce((a,l)=>a+(l.tot||0),0)*100)/100;
+  const tv=/TVA\s*(\d{1,2}(?:,\d{1,2})?)\s*%/i.exec(txt)||new RegExp(IMP_AMT+'\\s*€\\s*(\\d{1,2},\\d{2})\\s*%').exec(txt);out.tva=tv?impNum(tv[tv.length-1]):null;
+  out.numero=(/N°\s*(D-[\d-]+)/i.exec(txt)||[])[1]||'';const dt=/DATE\s*:?\s*(\d{2})[-/.](\d{2})[-/.](\d{4})/i.exec(txt);out.date=dt?`${dt[3]}-${dt[2]}-${dt[1]}`:'';
+  /* client, chantier */
+  let client='',lieu='',nom='';const L=rows.map(r=>r.t);
+  let i=L.findIndex(t=>/^adresse de facturation/i.test(t));if(i<0)i=L.findIndex(t=>/^ma[îi]tre d['’]ouvrage/i.test(t));
+  if(i>=0){client=(L[i+1]||'').trim();for(let j=i+1;j<Math.min(L.length,i+7);j++){const c=/\b(\d{5})\s+([A-Za-zÀ-ÿ’' -]{2,32})/.exec(L[j]);if(c){lieu=c[2].trim().replace(/\b\w/g,x=>x.toUpperCase()).replace(/(?<=\w)[A-ZÀ-Ý]+/g,x=>x.toLowerCase())+' ('+c[1].slice(0,2)+')';break}}}
+  const ch=/^Chantier\s*:\s*([^\n]+)/im.exec(txt);const ob=L.find(t=>/^forages? g[ée]othermiques?/i.test(t))||'';
+  if(ch){nom=ch[1].split(/\s[–—-]\s/)[0].trim();const d=/([A-ZÀ-Ý][A-Za-zÀ-ÿ’' -]+)\s*\((\d{2})\)/.exec(ch[1]);if(d)lieu=d[1].trim().split(/,\s*/).pop()+' ('+d[2]+')'}
+  if(!nom){const par=/\(([^)]{3,60})\)\s*$/.exec(ob);nom=par&&!/^\d+ forages?$/i.test(par[1].trim())?par[1].trim():[client,lieu.replace(/\s*\(\d+\)$/,'')].filter(Boolean).join(' – ')}
+  set('nom',nom,ch?'Ligne « Chantier : »':ob||'Client et commune');set('client',client,'Adresse du devis');set('lieu',lieu,'Adresse du devis');
+  /* classement des lignes (même repérage que le DPGF) */
+  const HM=/verticalit|gyroscop|coupes? geologique|plateforme|tubage acier|decantation|\bbenne|dechets|geometre|huissier|enrobe/;
+  for(const l of out.lines){const c=(typeof dpClass==='function')?dpClass(l.name,l.sec):{c:'',sure:false};l.c=c.c;l.sure=c.sure;l.opt=!l.incl&&!(l.q>0);l.hm=HM.test(impNorm(l.name+' '+l.sec))&&!l.incl&&l.tot>0}
+  /* mètres, forages, profondeur */
+  const fl=out.lines.filter(l=>l.c==='forage'&&l.q>=20&&!/tubage/i.test(l.name)).sort((a,b)=>b.q-a.q)[0];const M=fl?fl.q:null;
+  const F=impFlow([{n:1,rows:rows.map(r=>({t:r.t}))}]);const np=impNP(F);const Nl=impPick([...np.pairs,...np.Ns,...impAll(F,/\((\d{1,3}) forages?\)/gi,m=>({N:+m[1],w:4}))],'N');
+  let N=Nl.length?Nl[0].v:null,P=null;const Pl=impPick([...np.pairs,...np.Ps],'P');
+  if(M&&N&&M%N===0)P=M/N;else if(Pl.length){P=Pl[0].v;if(M&&P&&!N&&M%P===0)N=M/P}else if(M&&!N){N=Math.max(1,Math.round(M/100));P=Math.round(M/N)}
+  set('N',N,Nl.length?Nl[0].first.src:(M?`${M} m forés`:''));set('P',P,M&&N?`${M} m forés ÷ ${N} forage${N>1?'s':''}`:(Pl.length?Pl[0].first.src:''));out.M=M;
+  const tr=/(?:tranch[ée]es?|longueur)[^.\n]{0,60}?(?:estim[ée]e? (?:de|d['’]environ)|de|sur)\s*(?:environ\s*)?(\d{1,4})\s*(?:m\b|ml)/i.exec(out.lines.filter(l=>l.c==='terrassement').map(l=>l.name+' '+l.desc.join(' ')).join('. '));
+  out.T=tr?+tr[1]:null;
+  out.hasTrt=out.lines.some(l=>l.c==='trt'&&l.tot>0);out.hasGly=out.lines.some(l=>l.c==='glycol'&&l.tot>0&&!/assistance/i.test(l.name+' '+l.desc.join(' ')));out.hasColl=out.lines.some(l=>l.c==='collecteur'&&l.tot>0&&/collecteur|chambre/i.test(l.name));
+  out.hasTer=out.lines.some(l=>l.c==='terrassement'&&l.tot>0);
+  return out}
+/* devis ou CCTP ? */
+function impKind(pages){const t=impNorm(pages.slice(0,2).map(p=>p.rows.map(r=>r.t).join(' ')).join(' '));
+  if(/cahier des clauses techniques|c\.?c\.?t\.?p/.test(t)&&!/\bdevis\b.{0,40}n° ?d-/.test(t))return 'cctp';
+  if(/\bdevis\b/.test(t)&&/(total|pu) ht|qte/.test(impNorm(pages.map(p=>p.rows.map(r=>r.t).join(' ')).join(' '))))return 'devis';
+  return /\bpu ht\b|total ttc/.test(impNorm(pages.map(p=>p.rows.map(r=>r.t).join(' ')).join(' ')))?'devis':'cctp'}
+/* ----- écran « Importer un CCTP ou un devis » : vérification des valeurs lues, préchiffrage, création du chiffrage ----- */
+let imp=null,impBusy='',impErr='',impArm=false,impOver=false;
+const IMP_F={nom:['Nom du chantier','text'],lieu:['Lieu','text'],client:['Client / maître d’ouvrage','text'],archi:['Architecte / BE','text'],
+  N:['Nombre de forages','num'],P:['Profondeur par forage (m)','num'],ds:['Ø des sondes demandé','num'],D1:['Ø liaisons forages → collecteur','num'],D2:['Ø collecteur → chaufferie','num'],
+  E:['Espacement entre forages (m)','num'],L:['Distance collecteur → chaufferie (m)','num'],trt:['Test de réponse thermique (TRT)','yn'],gly:['Glycol à fournir','yn'],conc:['Dosage du glycol (%)','num']};
+const impV=k=>{const o=imp&&imp.f[k];return o&&o.v!==''&&o.v!=null?o.v:null};
+function impExtraSec(l){return /forage|sondes/.test(l.c)?'forage':/collecteur|raccordement|glycol|terrassement|deblais/.test(l.c)?'racc':'loc'}
+/* chiffrage construit d'après les valeurs de l'écran (sert au préchiffrage affiché puis à la création) */
+function impQuote(){const q=blankQuote(),f=imp.f;const tx=k=>String(impV(k)??'').trim();
+  q.nom=tx('nom');q.lieu=tx('lieu');q.client=tx('client');q.archi=tx('archi');
+  const N=pnum(impV('N')),P=pnum(impV('P'));if(N>0)q.N=Math.round(N);if(P>0)q.P=P;
+  const E=pnum(impV('E'));if(E>=10)q.E=E;const L=pnum(impV('L'));if(L!=null&&L>=0)q.L=L;
+  const pd=peDiams(),D1=pnum(impV('D1')),D2=pnum(impV('D2'));if(D1&&pd.includes(D1))q.D1=D1;if(D2&&d2List().includes(D2))q.D2=D2;
+  const c=pnum(impV('conc'));if(c>=10&&c<=50)q.h.conc=c;
+  const trt=impV('trt'),gly=impV('gly');
+  for(const it of catalog){const p=posteOf(it);if(p==='trt'&&trt)q.q[it.id]=trt==='oui'?1:0;if(p==='glycol'&&gly==='non')q.q[it.id]=0}
+  const d=new Date().toLocaleDateString('fr-FR');const nt=[];
+  if(imp.kind==='devis'){if(imp.ht>0)q.prixRetenu=imp.ht;if(imp.tva!=null)q.tva=imp.tva;if(imp.date)q.date=imp.date;
+    if(q.N===1&&!imp.hasColl)q.nc=0;
+    nt.push(`Coût estimé d’après le devis ${imp.numero||imp.name}${imp.date?' du '+imp.date.split('-').reverse().join('/'):''} (${eur(imp.ht||imp.sum)} HT), importé le ${d}.`);
+    const hm=imp.lines.filter(l=>l.hm&&l.add!==false);
+    for(const l of hm)q.extra.push({id:'x_'+Math.random().toString(36).slice(2,8),sec:impExtraSec(l),grp:'Lignes libres',name:l.name,unit:l.unit||'u',price:0,qty:l.q||1});
+    if(hm.length)nt.push('Lignes du devis sans coût dans le chiffrage (ajoutées en lignes libres à 0 €, coût à saisir) : '+hm.map(l=>`${l.name} (${eur(l.tot)} vendus)`).join(' ; ')+'.');
+    const op=imp.lines.filter(l=>l.opt);if(op.length)nt.push('Options non comptées : '+op.map(l=>l.name).join(' ; ')+'.')}
+  else{nt.push(`Préchiffrage d’après le CCTP « ${imp.name} »${imp.lot?' ('+imp.lot+')':''}, lu le ${d}.`);
+    const ds=pnum(impV('ds'));if(ds)nt.push(`Sondes Ø${ds} demandées au CCTP.`);if(imp.coulis)nt.push(`Coulis : conductivité ${nf(imp.coulis.v)} W/m.K indiquée au CCTP (p. ${imp.coulis.page}).`);
+    const pts=imp.pts.filter(p=>p.on);if(pts.length)nt.push('Points du CCTP à chiffrer ou à vérifier :\n'+pts.map(p=>`– ${p.lab}${p.page?' (p. '+p.page+')':''}`).join('\n'))}
+  if(impV('L')==null)nt.push(`À vérifier : distance collecteur → chaufferie non indiquée (${q.L} m par défaut).`);
+  q.notes=nt.join('\n');return q}
+function impEstim(){if(!imp||!(pnum(impV('N'))>0)||!(pnum(impV('P'))>0))return null;const save=quote;
+  try{quote=impQuote();const t=totals(),v=t.v,pe=prixEff(t),com=pe*(+quote.com||0)/100,ffd=ffDay(),ff=ffd*v.JF,mg=pe-t.tc;
+    return {v,tc:t.tc,tp:t.tp,obj:objPrix(t),pe,mg,com,ff,ffd,net:mg-com-ff,retenu:quote.prixRetenu!=null}}
+  catch(e){console.error(e);return null}finally{quote=save}}
+/* remarques de cohérence avec les règles maison */
+function impWarn(){const w=[],N=pnum(impV('N')),P=pnum(impV('P')),ds=pnum(impV('ds')),D1=pnum(impV('D1')),E=pnum(impV('E'));
+  if(!(N>0)||!(P>0))w.push(['bad','Nombre de forages ou profondeur non trouvé : saisissez-les pour obtenir le préchiffrage.']);
+  if(P>0&&ds&&((P>150&&ds<40)||(P<=150&&ds>32)))w.push(['bad',`Le document demande des sondes Ø${ds} à ${nf(P)} m ; votre règle est Ø32 jusqu’à 150 m et Ø40 au-delà. Le chiffrage suit votre règle : à faire confirmer par le bureau d’études.`]);
+  if(P>0&&D1&&D1!==(P>150?50:40))w.push(['',`Liaisons forages → collecteur en Ø${D1} demandées (votre règle : Ø${P>150?50:40}). Le chiffrage reprend Ø${D1}.`]);
+  if(E!=null&&E<10)w.push(['',`Espacement de ${nf(E)} m indiqué : le chiffrage garde 10 m minimum.`]);
+  if(imp.kind==='cctp'){if(imp.coulis&&imp.coulis.v<1.5)w.push(['bad',`Le CCTP indique un coulis à ${nf(imp.coulis.v)} W/m.K (p. ${imp.coulis.page}) : valeur inhabituelle pour un coulis géothermique, à faire préciser.`]);
+    if(imp.pts.some(p=>p.id==='collch'))w.push(['','Collecteur prévu en chaufferie ou en local technique : chaque sonde est ramenée jusqu’au local. Vérifiez les longueurs de PE et de tranchée dans le chiffrage (calculées ici pour un collecteur extérieur).']);
+    if(imp.pts.some(p=>p.id==='preisole'))w.push(['','Canalisations pré-isolées évoquées au CCTP : non prévues dans vos tarifs, à faire préciser ou à chiffrer à part.'])}
+  else{if(imp.ht!=null&&Math.abs(imp.sum-imp.ht)>0.05)w.push(['bad',`Les lignes lues totalisent ${eur(imp.sum)} pour un total HT de ${eur(imp.ht)} : une ligne a pu être mal lue, vérifiez le tableau ci-dessous.`]);
+    if(!imp.lines.length)w.push(['bad','Aucune ligne de prix reconnue dans ce PDF.']);
+    if(impV('gly')==='non')w.push(['','Pas de fourniture de glycol au devis : glycol mis à 0 dans le coût.']);
+    if(!imp.hasTer)w.push(['','Pas de tranchée au devis : le chiffrage en compte quand même (temps de raccordement), à ajuster après création.']);
+    if(imp.lines.some(l=>l.hm))w.push(['','Certaines lignes du devis n’ont pas de coût dans le chiffrage (repérées « coût à saisir ») : le coût affiché est donc sous-estimé tant qu’elles ne sont pas renseignées.'])}
+  return w}
+function impFieldRow(k){const [lab,ty]=IMP_F[k],o=imp.f[k]||{v:null,src:'',alts:[]};const v=o.v??'';
+  const inp=ty==='yn'?`<select data-if="${k}"><option value="" ${!v?'selected':''}>Non précisé</option><option value="oui" ${v==='oui'?'selected':''}>Oui</option><option value="non" ${v==='non'?'selected':''}>Non</option></select>`
+    :`<input data-if="${k}" ${ty==='num'?'inputmode="decimal" style="width:90px"':'style="width:100%;min-width:220px"'} value="${esc(v)}">`;
+  const alt=o.alts&&o.alts.length>1?` <select data-ifalt="${k}" title="Autres valeurs trouvées dans le document"><option value="">${o.alts.length} valeurs trouvées…</option>${o.alts.map((a,i)=>`<option value="${i}">${esc(a.lab)}${a.page?' — p. '+a.page:''}</option>`).join('')}</select>`:'';
+  const plain=ty==='text'||!o.page||imp.kind!=='cctp';
+  const src=o.src?(plain?`<div class="dp-note">${esc(o.src.length>230?o.src.slice(0,230)+'…':o.src)}</div>`:`<div class="dp-note">p. ${o.page} — « ${esc(o.src.length>230?o.src.slice(0,230)+'…':o.src)} »</div>`):(v===''||v==null?`<div class="dp-warn">${k==='L'?'Non indiqué : à mesurer sur le plan (20 m par défaut)':ty==='text'?'Non trouvé':'Non trouvé dans le document'}</div>`:'');
+  return `<tr><td style="white-space:nowrap;font-weight:600">${lab}</td><td style="white-space:nowrap">${inp}${alt}</td><td>${src}</td></tr>`}
+function impEstimHTML(){const e=impEstim();if(!e)return '';const v=e.v,pct=x=>e.pe>0?nf(Math.round(x/e.pe*1000)/10)+' %':'';const K=(l,b,s,c)=>`<div class="dp-k"><span>${l}</span><b ${c?`class="${c}"`:''}>${b}</b>${s?`<small class="dp-note">${s}</small>`:''}</div>`;
+  return `<div class="card dp-sum">${K('Mètres à forer',nf(v.M)+' m',`${v.NF} forage${pl(v.NF)} × ${nf(v.P)} m · ${v.J} j de forage`)}
+    ${K('Coût de chantier estimé',eur(e.tc),v.M?nf(Math.round(e.tc/v.M*10)/10)+' €/m':'')}
+    ${e.retenu?K('Prix du devis HT',eur(e.pe),v.M?nf(Math.round(e.pe/v.M*10)/10)+' €/m':''):K('Prix à l’objectif',eur(e.obj||e.tp),`${nf(+blankQuote().obj)} €/m · par coefficients : ${eur(e.tp)}`)}
+    ${K('Marge brute',eur(e.mg),pct(e.mg),e.mg<0?'dp-ko':'')}
+    ${K('Frais fixes société',eur(e.ff),`${nf(e.ffd)} € × ${v.JF} j`)}
+    ${K('Résultat net estimé',eur(e.net),pct(e.net)+(v.M?' · '+nf(Math.round(e.net/v.M*10)/10)+' €/m':''),e.net<0?'dp-ko':'dp-ok')}</div>`}
+function renderImp(){const el=$('#v-imp');if(!el)return;
+  const drop=`<div class="card" style="margin-bottom:14px"><div class="card-b"><div class="dmd-drop${impOver?' over':''}" id="imp-drop">
+    <div><b>Glissez ici un CCTP ou un de vos devis, en PDF</b> <span class="status">— le logiciel lit le document, vous montre ce qu’il a trouvé avec la phrase d’origine, puis crée le chiffrage une fois les valeurs vérifiées. Un CCTP donne un préchiffrage (forages, profondeur, diamètres, TRT, points particuliers) ; un devis Hydreau Forage donne son coût estimé et sa marge.</span></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label class="btn primary">Choisir un PDF<input type="file" id="imp-file" accept=".pdf,application/pdf" hidden></label>${impBusy?`<span class="status dirty">${esc(impBusy)}</span>`:''}</div>
+    ${impErr?`<div class="dp-warn" style="font-size:14px">${esc(impErr)}</div>`:''}</div></div></div>`;
+  if(!imp){el.innerHTML=`<div class="toolbar"><div class="title">Importer un CCTP ou un devis</div><button class="btn ghost" id="imp-back">← Chiffrage</button></div>${drop}`;return}
+  const cc=imp.kind==='cctp',ok=pnum(impV('N'))>0&&pnum(impV('P'))>0,w=impWarn();
+  const rows=ks=>ks.map(impFieldRow).join('');
+  const pg=cc?(imp.geoPages.length?`Pages lues pour la géothermie : ${imp.geoPages.length===imp.total?'tout le document':imp.geoPages[0]+' à '+imp.geoPages[imp.geoPages.length-1]} (${imp.geoPages.length} sur ${imp.total}).`:'Aucune page ne parle de géothermie dans ce document.'):`${imp.lines.length} ligne${pl(imp.lines.length)} de prix lue${pl(imp.lines.length)}${imp.numero?' · devis '+esc(imp.numero):''}.`;
+  el.innerHTML=`<div class="toolbar"><div class="title">${cc?'Préchiffrage d’après le CCTP':'Coût estimé d’après le devis'}</div><span class="status">${esc(imp.name)}</span>
+    <label class="status">Lu comme <select id="imp-kind"><option value="cctp" ${cc?'selected':''}>un CCTP</option><option value="devis" ${cc?'':'selected'}>un devis</option></select></label>
+    <button class="btn ghost" id="imp-back">← Chiffrage</button><button class="btn ghost" id="imp-other">Autre fichier</button>
+    <button class="btn primary" id="imp-go" ${ok?'':'disabled'}>${impArm?'Remplacer le chiffrage en cours non enregistré ?':'Créer le chiffrage'}</button></div>
+  <div class="banner dp-info">${pg} Vérifiez chaque valeur avant de créer le chiffrage : rien n’est enregistré tant que vous n’avez pas cliqué sur « Créer le chiffrage ».</div>
+  ${w.map(([c,t])=>`<div class="banner ${c}">${esc(t)}</div>`).join('')}
+  ${impEstimHTML()}
+  <div class="card tbl-wrap" style="margin-bottom:14px"><table class="dp-t"><thead><tr><th>Dimensionnement</th><th>Valeur retenue</th><th>Trouvé dans le document</th></tr></thead><tbody>
+    ${rows(cc?['N','P','ds','D1','D2','E','L','trt','gly','conc']:['N','P','L','trt','gly'])}</tbody>
+    <thead><tr><th>Chantier</th><th></th><th></th></tr></thead><tbody>${rows(cc?['nom','lieu','client','archi']:['nom','lieu','client'])}</tbody></table></div>
+  ${cc?(imp.pts.length?`<div class="card tbl-wrap" style="margin-bottom:14px"><table class="dp-t"><thead><tr><th style="width:36px"></th><th>Points particuliers repérés (repris dans les notes du chiffrage)</th><th>Trouvé dans le document</th></tr></thead><tbody>
+    ${imp.pts.map((p,i)=>`<tr><td><input type="checkbox" data-ipt="${i}" ${p.on?'checked':''} aria-label="${esc(p.lab)}"></td><td style="font-weight:600">${esc(p.lab)}</td><td><div class="dp-note">p. ${p.page}${p.n>1?' ('+p.n+' mentions)':''} — « ${esc(p.src.length>200?p.src.slice(0,200)+'…':p.src)} »</div></td></tr>`).join('')}</tbody></table></div>`:'')
+  :`<div class="card tbl-wrap" style="margin-bottom:14px"><table class="dp-t"><thead><tr><th>Ligne du devis</th><th>U</th><th class="dp-n">Qté</th><th class="dp-n">PU HT</th><th class="dp-n">Total HT</th><th>Poste</th><th></th></tr></thead><tbody>
+    ${imp.lines.map((l,i)=>`<tr class="${l.opt?'dp-off':''}"><td class="dp-des"><b>${esc(l.name)}</b>${l.desc.length?`<div class="dp-note">${esc(l.desc.join(' · ').slice(0,200))}</div>`:''}</td><td class="dp-u">${esc(l.unit)}</td><td class="dp-n">${nf(l.q)}</td><td class="dp-n">${l.incl?'':eur(l.pu)}</td><td class="dp-n">${l.incl?'Inclus':eur(l.tot)}</td>
+      <td>${esc((POSTES.find(p=>p.id===l.c)||{name:()=>''}).name(impEstim()?.v||{N:1,NF:1,P:0,NC:1})||'–')}</td>
+      <td>${l.opt?'<span class="chip man">Option non comptée</span>':l.hm?`<label class="dp-ck"><input type="checkbox" data-ihm="${i}" ${l.add!==false?'checked':''}>Ligne libre, coût à saisir</label>`:''}</td></tr>`).join('')}</tbody>
+    <tfoot><tr><td colspan="4">Total des lignes lues</td><td class="dp-n">${eur(imp.sum)}</td><td colspan="2" class="${imp.ht!=null&&Math.abs(imp.sum-imp.ht)<=0.05?'dp-ok':'dp-ko'}">${imp.ht!=null?(Math.abs(imp.sum-imp.ht)<=0.05?'= total HT du devis':'Total HT du devis : '+eur(imp.ht)):''}${imp.tva!=null?' · TVA '+nf(imp.tva)+' %':''}</td></tr></tfoot></table></div>`}
+  <details class="card" style="padding:12px 16px"><summary style="cursor:pointer;font-weight:600">Voir le texte lu dans le PDF</summary><pre style="white-space:pre-wrap;font-size:12.5px;max-height:420px;overflow:auto;margin:10px 0 0">${esc((imp.txt||'').slice(0,40000))}</pre></details>`}
+function impBuild(pages,name,kind){const o=kind==='devis'?impDevis(pages,name):impCctp(pages,name);o._pages=pages;
+  for(const l of o.lines||[]){if(/mise en place( du)? chantier|amen[ée]e et repli/i.test(l.name)){l.c='installation';l.sure=true}}
+  /* distance collecteur → chaufferie : rarement écrite ; pour un devis, déduite de la longueur de tranchée (tranchée = ligne des forages + liaison) */
+  const N=pnum(o.f.N&&o.f.N.v),E=Math.max(10,pnum(o.f.E&&o.f.E.v)||10);
+  if(kind==='devis'){o.f.trt={v:o.hasTrt?'oui':'non',src:o.hasTrt?'Ligne TRT au devis':'Pas de TRT au devis',page:null,alts:[]};o.f.gly={v:o.hasGly?'oui':'non',src:o.hasGly?'Ligne glycol au devis':'Pas de fourniture de glycol au devis',page:null,alts:[]}}
+  if(kind==='devis'&&o.T&&N>0){const L=Math.max(0,Math.round(o.T-E*N));o.f.L={v:L,src:`Tranchée de ${o.T} m au devis, moins ${N} forage${N>1?'s':''} espacés de ${E} m`,page:null,alts:[]}}else o.f.L={v:null,src:'',page:null,alts:[]};
+  return o}
+async function impFile(f){impErr='';impArm=false;if(!f)return;
+  if(!/\.pdf$/i.test(f.name)&&f.type!=='application/pdf'){impErr='Ce fichier n’est pas un PDF. Un CCTP reçu en Word doit d’abord être enregistré en PDF.';renderImp();return}
+  impBusy='Lecture de '+f.name+'…';renderImp();
+  try{const L=await getPdfJs();const {pages,total}=await impPdfPages(L,new Uint8Array(await f.arrayBuffer()));
+    const n=pages.reduce((a,p)=>a+p.rows.reduce((b,r)=>b+r.t.length,0),0);
+    if(n<200){imp=null;impErr='PDF scanné (image) : il ne contient pas de texte lisible. Demandez le PDF d’origine au bureau d’études, ou saisissez le chiffrage à la main.'}
+    else{imp=impBuild(pages,f.name,impKind(pages));if(total>pages.length)impErr=`Document de ${total} pages : seules les ${pages.length} premières ont été lues.`}}
+  catch(e){console.error(e);imp=null;impErr=e&&e.message&&/charger/.test(e.message)?e.message+' (connexion Internet nécessaire).':'Lecture du PDF impossible : fichier protégé ou abîmé.'}
+  impBusy='';renderImp();window.scrollTo(0,0)}
+async function impCreate(){if(!imp)return;
+  if(dirty&&quote&&(quote.nom||'').trim()){if(db&&canWrite){try{await autoSave()}catch(e){}}if(dirty&&!impArm){impArm=true;renderImp();return}}
+  const cc=imp.kind==='cctp';quote=impQuote();quote.imp={k:imp.kind,name:imp.name,le:Date.now()};imp=null;impArm=false;dirty=false;markDirty();go('devis');
+  toast(cc?'Chiffrage créé d’après le CCTP : complétez puis enregistrez':'Chiffrage créé d’après le devis : le récapitulatif donne le coût et la marge')}
+function impRerender(){const y=window.scrollY;renderImp();window.scrollTo(0,y)}
+function impBind(){const v=$('#v-imp');if(!v)return;
+  v.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.id==='imp-back'){go('devis');return}
+    if(b.id==='imp-other'){imp=null;impErr='';impArm=false;renderImp();return}
+    if(b.id==='imp-go'){impCreate();return}});
+  v.addEventListener('change',e=>{const t=e.target;
+    if(t.id==='imp-file'){const f=t.files[0];t.value='';impFile(f);return}
+    if(!imp)return;
+    if(t.id==='imp-kind'){const p=imp._pages,n=imp.name;imp=impBuild(p,n,t.value);impArm=false;impRerender();return}
+    if(t.dataset.if){const k=t.dataset.if,o=imp.f[k]||(imp.f[k]={alts:[]});o.v=IMP_F[k][1]==='num'?(pnum(t.value)??''):t.value;if(o.v==='')o.v=null;o.src=o.src&&o.alts&&o.alts.some(a=>String(a.v)===String(o.v))?o.src:(o.v!=null?'Saisi à la main':'');if(o.src==='Saisi à la main')o.page=null;impArm=false;impRerender();return}
+    if(t.dataset.ifalt&&t.value!==''){const k=t.dataset.ifalt,o=imp.f[k],a=o.alts[+t.value];o.v=a.v;o.src=a.src;o.page=a.page;impRerender();return}
+    if(t.dataset.ipt){imp.pts[+t.dataset.ipt].on=t.checked;return}
+    if(t.dataset.ihm){imp.lines[+t.dataset.ihm].add=t.checked;impRerender();return}});
+  v.addEventListener('dragover',e=>{e.preventDefault();if(!impOver){impOver=true;$('#imp-drop')?.classList.add('over')}});
+  v.addEventListener('dragleave',e=>{if(!v.contains(e.relatedTarget)){impOver=false;$('#imp-drop')?.classList.remove('over')}});
+  v.addEventListener('drop',e=>{e.preventDefault();impOver=false;const f=(e.dataTransfer.files||[])[0];if(f)impFile(f)})}
+
 /* ---------- boot ---------- */
 (function boot(){
   let d=store.get('draft');if(d&&d.id==='plumergat')d=null;quote=d?normQuote(d):blankQuote();dirty=!!(d&&d.updated===0&&d.nom);
@@ -4025,44 +4284,6 @@ async function openDpgf(){go('dpgf')}
   go(['devis','dmd','liste','deb','tarifs','soc'].includes(v)?v:'devis');
 })();
 /* ---------- Firebase : connexion + Firestore partagé ---------- */
-
-/* ---- Clarté de l'écran de chiffrage (affichage seulement : rien n'est écrit dans les chiffrages ni dans la base) ---- */
-const UX_EXP=[['Pour le client'],['b-pdf1','Chiffrage complet, avec les prix'],['b-pdf0','Mêmes lignes, quantités seules'],['b-pdfg','Présentation du projet, sans prix'],['b-dpgf','Remplir le DPGF Excel du bureau d’études'],
-  ['Pour le chantier et les achats'],['b-pdfm','Matières et locations, sans main-d’œuvre ni hébergement'],['b-pdfmf','Matériel seul, à commander'],
-  ['Usage interne'],['b-pdfa','Prix d’achat, marges et résultat'],['b-csv','Tableau à ouvrir dans Excel']];
-let uxFold=store.get('ux-fold')||{};
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#v-devis [data-rec]');if(!b)return;const p=uxRec[b.dataset.rec];if(!p)return;quote.prixRetenu=p;markDirty();renderDevisKeepScroll();toast('Prix retenu : '+eur0(p))});
-function uxKey(c){return c.id||c.dataset.sec||''}
-function uxCards(){const col=$('#v-devis .layout>div');return col?[...col.querySelectorAll('.card')].filter(c=>!c.parentElement.closest('.card')&&c.querySelector(':scope>.card-h h2,:scope>.sec-h h2')):[]}
-function uxTop(){const t=$('.top');const h=t?Math.round(t.getBoundingClientRect().height):70;document.documentElement.style.setProperty('--ux-top',h+'px');return h}
-function uxDevis(){
-  const el=$('#v-devis'),tb=el.querySelector('.toolbar');if(!tb||tb.querySelector('.xmenu'))return;
-  const m=document.createElement('details');m.className='xmenu';m.innerHTML='<summary class="btn" title="PDF, DPGF, CSV">Exporter ▾</summary><div class="xmenu-p"></div>';const p=m.lastChild;let n=0;
-  for(const [id,sub] of UX_EXP){if(sub==null){const t=document.createElement('div');t.className='xmenu-t';t.textContent=id;p.appendChild(t);continue}
-    const b=tb.querySelector('#'+id);if(!b)continue;const lab=b.textContent.trim().replace(/…$/,'');b.className='xitem';b.removeAttribute('title');b.innerHTML='<b>'+esc(lab)+'</b><small>'+esc(sub)+'</small>';p.appendChild(b);n++}
-  if(n)tb.insertBefore(m,tb.querySelector('#b-save'));
-  const cards=uxCards();if(!cards.length)return;const nav=document.createElement('nav');nav.className='ux-nav';nav.setAttribute('aria-label','Étapes du chiffrage');let h='';
-  cards.forEach((c,i)=>{const h2=c.querySelector(':scope>.card-h h2,:scope>.sec-h h2'),hd=h2.closest('.card-h,.sec-h');const lab=h2.textContent.trim();let k=uxKey(c);if(!k){k='c'+i;c.dataset.uxk=k}else c.dataset.uxk=k;
-    const f=!!uxFold[k]&&!c.classList.contains('pl-full');c.classList.toggle('ux-folded',f);
-    h2.insertAdjacentHTML('afterbegin','<span class="ux-n">'+(i+1)+'</span>');
-    hd.insertAdjacentHTML('beforeend','<button type="button" class="ux-fold" data-uxf="'+esc(k)+'" aria-expanded="'+(!f)+'" title="'+(f?'Déplier':'Replier')+' « '+esc(lab)+' »">▾</button>');
-    h+='<button type="button" class="ux-step'+(f?' off':'')+'" data-uxgo="'+esc(k)+'"><span class="ux-n">'+(i+1)+'</span>'+esc(lab.replace(/ du réseau$/,'').replace(/ d’implantation$/,''))+'</button>'});
-  const any=cards.some(c=>c.classList.contains('ux-folded'));
-  nav.innerHTML=h+'<button type="button" class="ux-all" data-uxall="'+(any?0:1)+'">'+(any?'Tout déplier':'Tout replier')+'</button>';
-  cards[0].parentElement.insertBefore(nav,cards[0]);uxTop();uxSpy()}
-function uxSpy(){const nav=$('#v-devis .ux-nav');if(!nav||view!=='devis')return;const lim=uxTop()+nav.offsetHeight+24;let cur=null;
-  for(const c of uxCards()){if(c.getBoundingClientRect().top<=lim)cur=c.dataset.uxk}
-  nav.querySelectorAll('.ux-step').forEach((b,i)=>b.classList.toggle('on',cur?b.dataset.uxgo===cur:i===0))}
-function uxGo(k){const c=uxCards().find(x=>x.dataset.uxk===k);if(!c)return;const nav=$('#v-devis .ux-nav');
-  window.scrollTo({top:window.scrollY+c.getBoundingClientRect().top-uxTop()-(nav?nav.offsetHeight:0)-8,behavior:'smooth'})}
-{const _rd=renderDevis;renderDevis=function(){_rd.apply(this,arguments);try{uxDevis()}catch(e){console.error(e)}};
-  document.addEventListener('click',e=>{const x=$('#v-devis .xmenu[open]');if(x&&(!x.contains(e.target)||e.target.closest('.xitem')))x.open=false;
-    const b=e.target.closest('[data-uxf],[data-uxgo],[data-uxall]');if(!b)return;
-    if(b.dataset.uxall!=null){const on=b.dataset.uxall==='1';uxFold={};if(on)uxCards().forEach(c=>uxFold[c.dataset.uxk]=1);store.set('ux-fold',uxFold);renderDevisKeepScroll();return}
-    if(b.dataset.uxf){const k=b.dataset.uxf;if(uxFold[k])delete uxFold[k];else uxFold[k]=1;store.set('ux-fold',uxFold);renderDevisKeepScroll();return}
-    const k=b.dataset.uxgo;if(uxFold[k]){delete uxFold[k];store.set('ux-fold',uxFold);renderDevisKeepScroll()}uxGo(k)});
-  let tk=0;const sp=()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;uxSpy()})};window.addEventListener('scroll',sp,{passive:true});window.addEventListener('resize',sp);
-  if($('#v-devis .toolbar'))try{uxDevis()}catch(e){console.error(e)}}
 let fsdb=null,fbUser=null;
 function mapErr(e){return {code:e?.code==='permission-denied'?'invalid_argument':'unavailable',message:e?.message||''}}
 /* Firestore refuse les tableaux de tableaux (ex. tranchées = liste de polylignes) : on les emballe à l'écriture, on les déballe à la lecture */
